@@ -17,26 +17,74 @@ export class TerminalPortfolio {
 
 
     init() {
+        // Avoid duplicate global listeners if power button is toggled off/on
+        window.__terminalAbortController?.abort();
+        const ac = new AbortController();
+        window.__terminalAbortController = ac;
+
         // Set up event listeners
-        this.input.addEventListener('keydown', (e) => this.handleKeyDown(e));
+        this.input.addEventListener('keydown', (e) => this.handleKeyDown(e), { signal: ac.signal });
 
         // Sync input to display span
-        this.input.addEventListener('input', () => this.syncInputDisplay());
+        this.input.addEventListener('input', () => this.syncInputDisplay(), { signal: ac.signal });
 
         // Focus input on click anywhere
         document.addEventListener('click', () => {
             if (this.isMobile) {
                 if (!this.gameMode) this.input.focus();
             } else {
-                this.input.focus();
+                this.input.focus({ preventScroll: true });
             }
-        });
+        }, { signal: ac.signal });
+
+        // Ensure keyboard works immediately on desktop without clicking first
+        document.addEventListener('keydown', (e) => {
+            if (this.isMobile || e.target === this.input) return;
+            const terminalEl = document.getElementById('terminal');
+            if (!terminalEl || terminalEl.style.display === 'none') return;
+
+            if (this.gameMode && this.currentGame) {
+                e.preventDefault();
+                this.currentGame.handleInput(e.key);
+                return;
+            }
+
+            if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+                this.input.focus({ preventScroll: true });
+                if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                    this.handleKeyDown(e);
+                }
+            }
+        }, { signal: ac.signal });
+
+        // Fix mouse wheel scrolling on desktop CSS3D terminal
+        window.addEventListener('wheel', (e) => {
+            if (this.isMobile) return;
+            const terminalEl = document.getElementById('terminal');
+            if (!terminalEl || terminalEl.style.display === 'none') return;
+
+            e.preventDefault();
+            let delta = e.deltaY;
+            if (e.deltaMode === 1) delta *= 20;
+            else if (e.deltaMode === 2) delta *= this.output.clientHeight;
+            this.output.scrollTop += delta;
+        }, { passive: false, signal: ac.signal });
 
         // Mobile Controls
         this.setupMobileControls();
 
+        // Focus input immediately once terminal becomes visible
+        this.focusInput();
+        requestAnimationFrame(() => this.focusInput());
+
         // Run boot sequence
         this.bootSequence();
+    }
+
+    focusInput() {
+        if (!this.isMobile && this.input) {
+            this.input.focus({ preventScroll: true });
+        }
     }
 
     syncInputDisplay() {
@@ -247,6 +295,7 @@ export class TerminalPortfolio {
 
         await this.delay(200);
         this.addOutput('\nWelcome! Type "help" to see available commands.\n', 'highlight');
+        this.focusInput();
     }
 
     printBanner() {

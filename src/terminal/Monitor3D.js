@@ -71,7 +71,7 @@ class Monitor3D {
             0.1,
             1000
         );
-        this.camera.position.set(0, 0.3, 5);
+        this.camera.position.set(0, 0.12, 4.3);
 
         // WebGL Renderer
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
