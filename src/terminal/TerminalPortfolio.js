@@ -216,7 +216,7 @@ export class TerminalPortfolio {
                 this.cmdGame(args[0]);
                 break;
             case 'whoami':
-                this.addOutput('guest@spandan — viewing Spandan Parkar (SWE / Full-Stack / AI-ML) portfolio.', 'highlight');
+                this.addOutput("guest@spandan — viewing Spandan Parkar's portfolio.", 'highlight');
                 break;
             case 'ls':
                 this.addOutput('about.txt  skills.dat  projects/  experience.log  education.rec  contact.info  snake.exe  defender.exe  tetris.exe', '');
@@ -301,7 +301,7 @@ export class TerminalPortfolio {
     async bootSequence() {
         await this.typeOutput('Initializing SPANDAN.SYS...', 'info', 8);
         await this.delay(50);
-        await this.typeOutput('Loading systems, full-stack & AI-ML modules...', 'info', 8);
+        await this.typeOutput('Loading portfolio modules...', 'info', 8);
         await this.delay(50);
         await this.typeOutput('System ready.', 'info', 8);
         await this.delay(80);
@@ -318,7 +318,6 @@ export class TerminalPortfolio {
             <div class="term-hero">
                 <div class="term-hero-kicker">SPANDAN.SYS // PORTFOLIO TERMINAL v1.3</div>
                 <div class="term-hero-title">SPANDAN PARKAR</div>
-                <div class="term-hero-role">SWE Intern  •  Full-Stack Engineer  •  AI-ML Systems</div>
                 <div class="term-hero-meta">Kalyan, Maharashtra, India  |  parkarspandan@gmail.com  |  github.com/s-parkar</div>
                 <div class="term-hero-summary">
                     Final-year IT student who enjoys taking systems apart to understand how they work, solving hard problems from first principles, and shipping real projects — like Roam, Warehouse Vision, DenTrack, and WayLine.
@@ -367,7 +366,6 @@ export class TerminalPortfolio {
                 <div class="term-section-title">Summary &amp; Profile</div>
                 <div class="term-kv">
                     <span class="term-kv-label">Name</span><span>Spandan Parkar (@s-parkar)</span>
-                    <span class="term-kv-label">Target Roles</span><span>SWE Intern / Full-Stack / AI-ML Systems</span>
                     <span class="term-kv-label">Location</span><span>Kalyan, Maharashtra, India</span>
                     <span class="term-kv-label">Recognition</span><span>Winner, Ideathon 2026  •  Smart India Hackathon Core Team</span>
                 </div>
@@ -593,7 +591,7 @@ export class TerminalPortfolio {
         if (args === 'hire-me') {
             this.addHtmlOutput(`
                 <div class="term-section">
-                    <div class="term-section-title">Spandan Parkar — Open to SWE / Full-Stack / AI-ML Roles</div>
+                    <div class="term-section-title">Spandan Parkar — Contact</div>
                     <div class="term-kv">
                         <span class="term-kv-label">Email</span>
                         <a class="term-link" href="mailto:parkarspandan@gmail.com">parkarspandan@gmail.com</a>
