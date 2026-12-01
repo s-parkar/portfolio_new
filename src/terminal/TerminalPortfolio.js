@@ -320,28 +320,28 @@ export class TerminalPortfolio {
         this.printBanner();
 
         await this.delay(100);
-        this.addOutput('Type a command below or click any badge above to begin.', 'highlight');
+        this.addOutput('Type a command below or select any [command] above to begin.', 'highlight');
         this.focusInput();
     }
 
     printBanner() {
         this.addHtmlOutput(`
             <div class="term-hero">
-                <div class="term-hero-kicker">SPANDAN.SYS // PORTFOLIO TERMINAL v1.3</div>
+                <div class="term-hero-kicker">[ SPANDAN.SYS // PORTFOLIO WORKSTATION v1.4 ]</div>
                 <div class="term-hero-title">SPANDAN PARKAR</div>
                 <div class="term-hero-meta">Kalyan, Maharashtra, India  |  parkarspandan@gmail.com  |  github.com/s-parkar</div>
                 <div class="term-hero-summary">
                     Final-year IT student who enjoys taking systems apart to understand how they work, solving hard problems from first principles, and shipping real projects — like Roam, Warehouse Vision, DenTrack, and WayLine.
                 </div>
                 <div class="term-cmd-chips">
-                    <button type="button" class="term-chip" data-cmd="about">about</button>
-                    <button type="button" class="term-chip" data-cmd="skills">skills</button>
-                    <button type="button" class="term-chip" data-cmd="projects">projects</button>
-                    <button type="button" class="term-chip" data-cmd="experience">experience</button>
-                    <button type="button" class="term-chip" data-cmd="education">education</button>
-                    <button type="button" class="term-chip" data-cmd="contact">contact</button>
-                    <button type="button" class="term-chip" data-cmd="game">game</button>
-                    <button type="button" class="term-chip" data-cmd="help">help</button>
+                    <button type="button" class="term-chip" data-cmd="about">[about]</button>
+                    <button type="button" class="term-chip" data-cmd="skills">[skills]</button>
+                    <button type="button" class="term-chip" data-cmd="projects">[projects]</button>
+                    <button type="button" class="term-chip" data-cmd="experience">[experience]</button>
+                    <button type="button" class="term-chip" data-cmd="education">[education]</button>
+                    <button type="button" class="term-chip" data-cmd="contact">[contact]</button>
+                    <button type="button" class="term-chip" data-cmd="game">[game]</button>
+                    <button type="button" class="term-chip" data-cmd="help">[help]</button>
                 </div>
             </div>
         `);

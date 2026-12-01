@@ -7,7 +7,7 @@ const WIN_LINES = [
 ];
 
 /**
- * Interactive Tic-Tac-Toe supporting mouse/touch clicks, keyboard/D-pad, and Minimax CPU or 2P mode.
+ * Nostalgic monochrome CRT Tic-Tac-Toe supporting clicks, Arrows+Enter, 1-9 keys, and Minimax CPU or 2P mode.
  */
 export class TicTacToeGame {
     constructor(terminalOutput, onGameOver) {
@@ -33,7 +33,7 @@ export class TicTacToeGame {
     start() {
         this.shell = createGameShell(this.output, {
             title: 'TICTACTOE.EXE',
-            controlsHint: 'Click or Arrows+Enter / 1-9 to play  |  M: Mode  |  R: Reset  |  ESC: Exit'
+            controlsHint: 'CLICK or ARROWS+ENTER / 1-9  |  M: MODE  |  R: RESET  |  ESC: EXIT'
         });
 
         const topBar = document.createElement('div');
@@ -56,7 +56,7 @@ export class TicTacToeGame {
         const resetBtn = document.createElement('button');
         resetBtn.type = 'button';
         resetBtn.className = 'term-chip';
-        resetBtn.textContent = 'New Round';
+        resetBtn.textContent = '[new]';
         resetBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             this.resetRound();
@@ -65,7 +65,7 @@ export class TicTacToeGame {
         const exitBtn = document.createElement('button');
         exitBtn.type = 'button';
         exitBtn.className = 'term-chip';
-        exitBtn.textContent = 'Exit';
+        exitBtn.textContent = '[exit]';
         exitBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             this.stop();
@@ -83,7 +83,7 @@ export class TicTacToeGame {
             cell.type = 'button';
             cell.className = 'ttt-cell';
             cell.dataset.index = String(i);
-            cell.innerHTML = `<span class="ttt-idx">${i + 1}</span><span class="ttt-mark"></span>`;
+            cell.innerHTML = `<span class="ttt-idx">[${i + 1}]</span><span class="ttt-mark"></span>`;
             cell.addEventListener('click', (e) => {
                 e.stopPropagation();
                 this.cursor = i;
@@ -93,8 +93,8 @@ export class TicTacToeGame {
             this.cells.push(cell);
         }
 
-        this.shell.stage.style.flexDirection = 'column';
-        this.shell.stage.append(topBar, grid);
+        this.shell.screen.classList.add('ttt-screen');
+        this.shell.screen.append(topBar, grid);
         this.render();
         this.output.scrollTop = this.output.scrollHeight;
     }
@@ -214,7 +214,6 @@ export class TicTacToeGame {
             .map((v, i) => (v === null ? i : -1))
             .filter((i) => i !== -1);
         if (empty.length === 0) return -1;
-        // Take center immediately on empty/first response for instant feedback
         if (empty.length === 8 && this.board[4] === null) return 4;
 
         let bestScore = -Infinity;
@@ -254,21 +253,21 @@ export class TicTacToeGame {
 
     render() {
         const oLabel = this.vsAi ? 'CPU' : 'P2';
-        this.shell.setScore(`X: ${this.scores.X}  |  TIE: ${this.scores.T}  |  ${oLabel} (O): ${this.scores.O}`);
-        this.modeBtn.textContent = this.vsAi ? 'Mode: vs CPU' : 'Mode: 2P Local';
+        this.shell.setScore(`X:${this.scores.X} | TIE:${this.scores.T} | ${oLabel}:${this.scores.O}`);
+        this.modeBtn.textContent = this.vsAi ? '[mode: CPU]' : '[mode: 2P]';
 
         if (this.roundOver) {
             if (this.winLine.length) {
                 const winner = this.board[this.winLine[0]];
                 const name = this.vsAi ? (winner === 'X' ? 'YOU WIN!' : 'CPU WINS!') : `PLAYER ${winner} WINS!`;
-                this.statusEl.textContent = `${name} Press ENTER or New Round`;
+                this.statusEl.textContent = `${name} [ENTER]`;
             } else {
-                this.statusEl.textContent = 'DRAW! Press ENTER or New Round';
+                this.statusEl.textContent = 'DRAW! [ENTER]';
             }
         } else if (this.aiPending) {
-            this.statusEl.textContent = 'CPU (O) thinking...';
+            this.statusEl.textContent = 'CPU (O) THINKING...';
         } else {
-            const label = this.vsAi ? (this.turn === 'X' ? 'Your turn (X)' : 'CPU turn (O)') : `Player ${this.turn}'s turn`;
+            const label = this.vsAi ? (this.turn === 'X' ? 'TURN: YOU (X)' : 'TURN: CPU (O)') : `TURN: PLAYER ${this.turn}`;
             this.statusEl.textContent = label;
         }
 

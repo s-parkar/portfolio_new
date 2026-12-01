@@ -1,7 +1,7 @@
 /**
- * Shared CRT game container with HUD bar, stage area, overlay, and controls footer.
+ * Shared retro terminal game container with DOS HUD bar, screen frame, overlay, and controls footer.
  */
-export function createGameShell(output, { title, controlsHint, width, height }) {
+export function createGameShell(output, { title, controlsHint }) {
     const root = document.createElement('div');
     root.className = 'game-shell';
 
@@ -10,7 +10,7 @@ export function createGameShell(output, { title, controlsHint, width, height }) 
 
     const titleEl = document.createElement('span');
     titleEl.className = 'game-title';
-    titleEl.textContent = title;
+    titleEl.textContent = `[ ${title} ]`;
 
     const scoreEl = document.createElement('span');
     scoreEl.className = 'game-score';
@@ -21,16 +21,9 @@ export function createGameShell(output, { title, controlsHint, width, height }) 
     const stage = document.createElement('div');
     stage.className = 'game-stage';
 
-    let canvas = null;
-    let ctx = null;
-    if (width && height) {
-        canvas = document.createElement('canvas');
-        canvas.className = 'game-canvas';
-        canvas.width = width;
-        canvas.height = height;
-        ctx = canvas.getContext('2d');
-        stage.appendChild(canvas);
-    }
+    const screen = document.createElement('div');
+    screen.className = 'game-screen';
+    stage.appendChild(screen);
 
     const overlay = document.createElement('div');
     overlay.className = 'game-overlay';
@@ -56,8 +49,7 @@ export function createGameShell(output, { title, controlsHint, width, height }) 
     return {
         root,
         stage,
-        canvas,
-        ctx,
+        screen,
         setScore(text) {
             scoreEl.textContent = text;
         },

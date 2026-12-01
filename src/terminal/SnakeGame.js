@@ -1,26 +1,26 @@
 import { createGameShell } from './gameShell.js';
 
 /**
- * SnakeGame.js - Retro CRT Canvas Snake for Terminal
+ * SnakeGame.js - Nostalgic ASCII CRT Snake inside a crisp terminal frame.
  */
 export class SnakeGame {
     constructor(terminalOutput, onGameOver) {
         this.output = terminalOutput;
         this.onGameOver = onGameOver;
 
-        this.cols = 25;
-        this.rows = 15;
-        this.cell = 20;
+        this.width = 28;
+        this.height = 14;
         this.bestScore = 0;
 
         this.shell = null;
+        this.pre = null;
         this.gameLoop = null;
         this.resetState();
     }
 
     resetState() {
         this.score = 0;
-        this.speed = 105;
+        this.speed = 110;
         this.snake = [
             { x: 6, y: 7 },
             { x: 5, y: 7 },
@@ -35,10 +35,13 @@ export class SnakeGame {
     start() {
         this.shell = createGameShell(this.output, {
             title: 'SNAKE.EXE',
-            controlsHint: 'Arrows / WASD: Move  |  R: Restart  |  ESC: Exit',
-            width: this.cols * this.cell,
-            height: this.rows * this.cell
+            controlsHint: 'ARROWS / WASD: MOVE  |  R: RESTART  |  ESC: EXIT'
         });
+
+        this.pre = document.createElement('pre');
+        this.pre.className = 'game-ascii game-ascii-wide';
+        this.shell.screen.appendChild(this.pre);
+
         this.startLoop();
         this.render();
     }
@@ -90,7 +93,7 @@ export class SnakeGame {
             y: this.snake[0].y + this.direction.y
         };
 
-        if (head.x < 0 || head.x >= this.cols || head.y < 0 || head.y >= this.rows ||
+        if (head.x < 0 || head.x >= this.width || head.y < 0 || head.y >= this.height ||
             this.snake.some((s) => s.x === head.x && s.y === head.y)) {
             this.gameOver();
             return;
@@ -116,8 +119,8 @@ export class SnakeGame {
     spawnFood() {
         while (true) {
             const candidate = {
-                x: Math.floor(Math.random() * this.cols),
-                y: Math.floor(Math.random() * this.rows)
+                x: Math.floor(Math.random() * this.width),
+                y: Math.floor(Math.random() * this.height)
             };
             if (!this.snake.some((s) => s.x === candidate.x && s.y === candidate.y)) {
                 return candidate;
@@ -126,68 +129,27 @@ export class SnakeGame {
     }
 
     render() {
-        if (!this.shell) return;
-        const { ctx, canvas } = this.shell;
-        const c = this.cell;
-
+        if (!this.pre) return;
         this.shell.setScore(`SCORE: ${this.score}  |  BEST: ${this.bestScore}`);
 
-        ctx.fillStyle = '#09120b';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Subtle CRT grid
-        ctx.strokeStyle = 'rgba(51, 255, 51, 0.08)';
-        ctx.lineWidth = 1;
-        for (let x = 0; x <= this.cols; x++) {
-            ctx.beginPath();
-            ctx.moveTo(x * c, 0);
-            ctx.lineTo(x * c, canvas.height);
-            ctx.stroke();
-        }
-        for (let y = 0; y <= this.rows; y++) {
-            ctx.beginPath();
-            ctx.moveTo(0, y * c);
-            ctx.lineTo(canvas.width, y * c);
-            ctx.stroke();
-        }
-
-        // Glowing food orb
-        const fx = this.food.x * c + c / 2;
-        const fy = this.food.y * c + c / 2;
-        ctx.save();
-        ctx.shadowColor = '#ff8c00';
-        ctx.shadowBlur = 10;
-        ctx.fillStyle = '#ff9f1a';
-        ctx.beginPath();
-        ctx.arc(fx, fy, c * 0.34, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#ffe5b4';
-        ctx.beginPath();
-        ctx.arc(fx - 2, fy - 2, c * 0.11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Snake segments
-        this.snake.forEach((seg, idx) => {
-            const pad = idx === 0 ? 1.5 : 2.5;
-            const x = seg.x * c + pad;
-            const y = seg.y * c + pad;
-            const size = c - pad * 2;
-            ctx.fillStyle = idx === 0 ? '#6bff6b' : (idx % 2 === 0 ? '#2ee62e' : '#22b822');
-            ctx.fillRect(x, y, size, size);
-
-            if (idx === 0) {
-                ctx.fillStyle = '#09120b';
-                const eyeSize = 3;
-                const ex1 = this.direction.x >= 0 ? x + size - 5 : x + 2;
-                const ey1 = this.direction.y >= 0 ? y + size - 5 : y + 2;
-                const ex2 = this.direction.x === 0 ? x + 2 : ex1;
-                const ey2 = this.direction.y === 0 ? y + 2 : ey1;
-                ctx.fillRect(ex1, ey1, eyeSize, eyeSize);
-                ctx.fillRect(ex2, ey2, eyeSize, eyeSize);
+        let html = '';
+        for (let y = 0; y < this.height; y++) {
+            for (let x = 0; x < this.width; x++) {
+                const segIdx = this.snake.findIndex((s) => s.x === x && s.y === y);
+                if (segIdx === 0) {
+                    html += '<span class="g-bright">O</span>';
+                } else if (segIdx > 0) {
+                    html += 'o';
+                } else if (this.food.x === x && this.food.y === y) {
+                    html += '<span class="g-bright">@</span>';
+                } else {
+                    html += '<span class="g-dim">.</span>';
+                }
             }
-        });
+            if (y < this.height - 1) html += '\n';
+        }
 
+        this.pre.innerHTML = html;
         this.output.scrollTop = this.output.scrollHeight;
     }
 
@@ -195,7 +157,7 @@ export class SnakeGame {
         this.isGameOver = true;
         clearInterval(this.gameLoop);
         this.render();
-        this.shell.showOverlay('GAME OVER', `Final Score: ${this.score} — Press R to Restart or ENTER to Exit`);
+        this.shell.showOverlay('GAME OVER', `SCORE: ${this.score}  —  [R] RESTART  |  [ENTER / ESC] EXIT`);
     }
 
     stop() {
