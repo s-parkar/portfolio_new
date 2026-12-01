@@ -70,6 +70,16 @@ export class TerminalPortfolio {
             this.output.scrollTop += delta;
         }, { passive: false, signal: ac.signal });
 
+        // Clickable command chips/items inside terminal output
+        this.output.addEventListener('click', (e) => {
+            const cmdTarget = e.target.closest('[data-cmd]');
+            if (cmdTarget && !this.gameMode) {
+                e.stopPropagation();
+                this.executeCommand(cmdTarget.dataset.cmd);
+                this.focusInput();
+            }
+        }, { signal: ac.signal });
+
         // Mobile Controls
         this.setupMobileControls();
 
@@ -167,7 +177,7 @@ export class TerminalPortfolio {
 
     executeCommand(command) {
         // Show the command in output
-        this.addOutput(`guest@spandan:~$ ${command}`, 'command');
+        const cmdLine = this.addOutput(`guest@spandan:~$ ${command}`, 'command');
 
         const [cmd, ...args] = command.toLowerCase().split(' ');
 
@@ -220,7 +230,15 @@ export class TerminalPortfolio {
                 this.addOutput(`Command not found: ${cmd}. Type 'help' for available commands.`, 'error');
         }
 
-        this.scrollToBottom();
+        if (cmd !== 'clear' && cmdLine) {
+            const cmdTop = cmdLine.offsetTop - this.output.offsetTop;
+            const overflowFromCmd = this.output.scrollHeight - cmdTop;
+            if (overflowFromCmd > this.output.clientHeight - 12) {
+                this.output.scrollTop = Math.max(0, cmdTop - 4);
+            } else {
+                this.scrollToBottom();
+            }
+        }
     }
 
     cmdGame(gameName) {
@@ -282,52 +300,41 @@ export class TerminalPortfolio {
 
     async bootSequence() {
         await this.typeOutput('Initializing SPANDAN.SYS...', 'info', 8);
-        await this.delay(60);
+        await this.delay(50);
         await this.typeOutput('Loading systems, full-stack & AI-ML modules...', 'info', 8);
         await this.delay(50);
-        await this.typeOutput('System ready.\n', 'info', 8);
+        await this.typeOutput('System ready.', 'info', 8);
         await this.delay(80);
 
-        // ASCII Banner
         this.printBanner();
 
-        await this.delay(150);
-        this.addOutput('\nWelcome! Commands: about | skills | projects | experience | education | contact | game | help\n', 'highlight');
+        await this.delay(100);
+        this.addOutput('Type a command below or click any badge above to begin.', 'highlight');
         this.focusInput();
     }
 
     printBanner() {
-        if (window.innerWidth < 768) {
-            // Mobile Banner (Simplified)
-            const mobileBanner = `
- █▀▀ █▀▀█ █▀▀█ █▀▀▄ █▀▀▄ █▀▀█ █▀▀▄
- ▀▀█ █░░█ █▄▄█ █░░█ █░░█ █▄▄█ █░░█
- ▀▀▀ █▀▀▀ ▀░░▀ ▀░░▀ ▀▀▀░ ▀░░▀ ▀░░▀
-
- ┌────────────────────────────────┐
- │ Spandan Parkar | SWE & AI-ML   │
- │ Portfolio Terminal v1.2        │
- └────────────────────────────────┘
-`;
-            this.addOutput(mobileBanner, 'ascii-art');
-        } else {
-            // Desktop Banner
-            const banner = `
-███████╗██████╗  █████╗ ███╗   ██╗██████╗  █████╗ ███╗   ██╗
-██╔════╝██╔══██╗██╔══██╗████╗  ██║██╔══██╗██╔══██╗████╗  ██║
-███████╗██████╔╝███████║██╔██╗ ██║██║  ██║███████║██╔██╗ ██║
-╚════██║██╔═══╝ ██╔══██║██║╚██╗██║██║  ██║██╔══██║██║╚██╗██║
-███████║██║     ██║  ██║██║ ╚████║██████╔╝██║  ██║██║ ╚████║
-╚══════╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
-
-     ┌────────────────────────────────────────────────┐
-     │  SPANDAN PARKAR  —  PORTFOLIO TERMINAL v1.2    │
-     │  SWE Intern | Full-Stack | AI-ML Systems       │
-     │  Kalyan, India  •  github.com/s-parkar         │
-     └────────────────────────────────────────────────┘
-`;
-            this.addOutput(banner, 'ascii-art');
-        }
+        this.addHtmlOutput(`
+            <div class="term-hero">
+                <div class="term-hero-kicker">SPANDAN.SYS // PORTFOLIO TERMINAL v1.3</div>
+                <div class="term-hero-title">SPANDAN PARKAR</div>
+                <div class="term-hero-role">SWE Intern  •  Full-Stack Engineer  •  AI-ML Systems</div>
+                <div class="term-hero-meta">Kalyan, Maharashtra, India  |  parkarspandan@gmail.com  |  github.com/s-parkar</div>
+                <div class="term-hero-summary">
+                    Final-year IT student who enjoys taking systems apart to understand how they work, solving hard problems from first principles, and shipping real projects — like Roam, Warehouse Vision, DenTrack, and WayLine.
+                </div>
+                <div class="term-cmd-chips">
+                    <button type="button" class="term-chip" data-cmd="about">about</button>
+                    <button type="button" class="term-chip" data-cmd="skills">skills</button>
+                    <button type="button" class="term-chip" data-cmd="projects">projects</button>
+                    <button type="button" class="term-chip" data-cmd="experience">experience</button>
+                    <button type="button" class="term-chip" data-cmd="education">education</button>
+                    <button type="button" class="term-chip" data-cmd="contact">contact</button>
+                    <button type="button" class="term-chip" data-cmd="game">game</button>
+                    <button type="button" class="term-chip" data-cmd="help">help</button>
+                </div>
+            </div>
+        `);
     }
 
     get isMobile() {
@@ -335,369 +342,226 @@ export class TerminalPortfolio {
     }
 
     cmdHelp() {
-        if (this.isMobile) {
-            const help = `
- AVAILABLE COMMANDS
- ──────────────────
- about       - Profile & summary
- skills      - Technical skills
- projects    - Key engineering projects
- experience  - Internship history
- education   - Education & awards
- contact     - Contact details
- game        - Interactive mini-games
- clear       - Clear terminal
- theme       - Switch color theme
- help        - Show this menu
-`;
-            this.addOutput(help, '');
-        } else {
-            const help = `
-╔══════════════════════════════════════════════════════════════╗
-║                    AVAILABLE COMMANDS                        ║
-╠══════════════════════════════════════════════════════════════╣
-║  about       │  Profile, target roles & engineering focus    ║
-║  skills      │  Languages, AI/CV, full-stack & tooling       ║
-║  projects    │  Flagship engineering & shipped projects      ║
-║  experience  │  Internship experience & impact               ║
-║  education   │  Academic background & achievements           ║
-║  contact     │  Email, phone, GitHub & live links            ║
-║  game        │  Play Terminal Games (Snake/Defender/Tetris)  ║
-║  clear       │  Clear the terminal screen                    ║
-║  theme       │  Change color (amber/green/white/cyan)        ║
-║  help        │  Show this help message                       ║
-╚══════════════════════════════════════════════════════════════╝
-`;
-            this.addOutput(help, '');
-        }
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Available Commands</div>
+                <div class="term-cmd-grid">
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="about">about</span><span>Summary, profile &amp; mindset</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="skills">skills</span><span>Languages, AI/ML &amp; stack</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="projects">projects</span><span>Shipped projects &amp; live links</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="experience">experience</span><span>Internships &amp; impact</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="education">education</span><span>Degrees &amp; achievements</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="contact">contact</span><span>Email, phone &amp; GitHub</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game">game</span><span>Snake / Defender / Tetris</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="theme cyan">theme</span><span>amber / green / white / cyan</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="clear">clear</span><span>Clear terminal screen</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="help">help</span><span>Show this command menu</span></div>
+                </div>
+            </div>
+        `);
     }
 
     cmdAbout() {
-        if (this.isMobile) {
-            const about = `
- ABOUT ME
- ────────
- Name:     Spandan Parkar (@s-parkar)
- Target:   SWE Intern / Full-Stack / AI-ML
- Location: Kalyan, Maharashtra, India
-
- Builder with systems, full-stack &
- applied AI fundamentals:
- • Voice AI + 13-API pipeline (Roam)
- • TensorFlow defect audit (Warehouse)
- • Offline FSK + WebRTC PWA (WayLine)
- • 6-crate Rust RTSP stitching (ikigai)
- • Winner, Ideathon 2026 | SIH Core Team
-`;
-            this.addOutput(about, '');
-        } else {
-            const about = `
-┌──────────────────────────────────────────────────────────────┐
-│                        ABOUT ME                              │
-└──────────────────────────────────────────────────────────────┘
-
-  Name:     Spandan Parkar (@s-parkar)
-  Target:   SWE Intern / Full-Stack / AI-ML Systems Engineer
-  Location: Kalyan, Maharashtra, India
-
-  ─────────────────────────────────────────────────────────────
-
-  Builder with strong systems, full-stack, and applied AI
-  fundamentals — shipping production code beyond notebooks:
-
-  • AI & Data Systems: Voice itinerary agent (Roam, 13 keyless
-    APIs + Whisper/Llama 3.3) & TensorFlow audit APIs.
-  • Low-Level & Edge: 6-crate Rust RTSP stitching (ikigai) and
-    ultrasonic Web Audio FSK + WebRTC offline PWA (WayLine).
-  • Recognition: Winner, Ideathon 2026 & Smart India Hackathon
-    core team member.
-
-  ─────────────────────────────────────────────────────────────
-`;
-            this.addOutput(about, '');
-        }
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Summary &amp; Profile</div>
+                <div class="term-kv">
+                    <span class="term-kv-label">Name</span><span>Spandan Parkar (@s-parkar)</span>
+                    <span class="term-kv-label">Target Roles</span><span>SWE Intern / Full-Stack / AI-ML Systems</span>
+                    <span class="term-kv-label">Location</span><span>Kalyan, Maharashtra, India</span>
+                    <span class="term-kv-label">Recognition</span><span>Winner, Ideathon 2026  •  Smart India Hackathon Core Team</span>
+                </div>
+                <p class="term-p">
+                    Final-year IT student who likes solving problems and trying new things. I enjoy taking something apart to understand how it works, and I'm happiest when I'm stuck on a hard problem and slowly figuring it out.
+                </p>
+                <p class="term-p">
+                    Most of what I know came from building projects, getting them wrong, and fixing them — like Roam, a trip planner you can talk to. I like thinking things through before I start, which is why I enjoy chess and strategy games. I work well in a team, I'm comfortable asking questions, and I keep learning something new every time I build.
+                </p>
+            </div>
+        `);
     }
 
     cmdSkills() {
-        if (this.isMobile) {
-            const skills = `
- TECHNICAL SKILLS
- ────────────────
- LANGUAGES
- • Python, SQL, TypeScript, JS, PHP, Rust
-
- AI & ML
- • Llama 3.3 (Groq), Gemini, Whisper
- • Prompt Engineering, Tool Calling
- • TensorFlow, Scikit-Learn, Pandas, NumPy
- • YOLOv8, PyTorch, OpenCV
-
- BACKEND & DATA
- • FastAPI, Node.js, Express, REST APIs
- • Async Pipelines, WebSockets
- • PostgreSQL, MySQL, SQLite, LibSQL
- • Supabase
-
- TOOLS & FRONTEND
- • React, Next.js, Vite, Tailwind, Radix
- • WebRTC, Web Audio (FSK), Three.js
- • Git, GitHub, Docker, Linux, Postman
- • Claude Code, Cursor
-`;
-            this.addOutput(skills, '');
-        } else {
-            const skills = `
-┌──────────────────────────────────────────────────────────────┐
-│                     TECHNICAL SKILLS                         │
-└──────────────────────────────────────────────────────────────┘
-
-  LANGUAGES
-  ─────────
-  Python | SQL | TypeScript | JavaScript | PHP | Rust
-
-  AI & ML
-  ───────
-  • LLM APIs (Llama 3.3 via Groq, Gemini), Prompt Engineering,
-    Tool Calling, Whisper
-  • TensorFlow, Scikit-Learn, Pandas, NumPy, YOLOv8, PyTorch,
-    OpenCV
-
-  BACKEND & DATA
-  ──────────────
-  • FastAPI, Node.js, Express, REST APIs, Async Pipelines,
-    WebSockets (ws)
-  • PostgreSQL, MySQL, SQLite, LibSQL, Supabase
-
-  TOOLS & FRONTEND
-  ────────────────
-  • React, Next.js, Tailwind CSS, Radix UI, Vite, Three.js,
-    WebRTC, Web Audio API (FSK)
-  • Git, GitHub, Docker, Linux, Postman, Claude Code, Cursor
-`;
-            this.addOutput(skills, '');
-        }
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Technical Skills</div>
+                <div class="term-group">
+                    <div class="term-group-title">Languages</div>
+                    <div>Python, SQL, TypeScript, JavaScript, PHP, Rust</div>
+                </div>
+                <div class="term-group">
+                    <div class="term-group-title">AI &amp; ML</div>
+                    <div>LLM APIs (Llama 3.3 via Groq, Gemini), Prompt Engineering, Tool Calling, Whisper, TensorFlow, Scikit-Learn, Pandas, NumPy, YOLOv8, PyTorch, OpenCV</div>
+                </div>
+                <div class="term-group">
+                    <div class="term-group-title">Backend &amp; Data</div>
+                    <div>FastAPI, Node.js, Express, REST APIs, Async Pipelines, WebSockets, PostgreSQL, MySQL, SQLite, LibSQL, Supabase</div>
+                </div>
+                <div class="term-group">
+                    <div class="term-group-title">Tools &amp; Frontend</div>
+                    <div>React, Next.js, Tailwind CSS, Radix UI, Vite, Three.js, WebRTC, Web Audio API (FSK), Git, GitHub, Docker, Linux, Postman, Claude Code, Cursor</div>
+                </div>
+            </div>
+        `);
     }
 
     cmdProjects() {
-        if (this.isMobile) {
-            const projects = `
- PROJECTS
- ────────
- [1] ROAM (roam-v2-beta.vercel.app)
-  > Voice itinerary planner (Whisper +
-    Llama 3.3 tool calling via Groq)
-  > FastAPI syncing 13 keyless APIs into
-    normalized LibSQL (async pipeline)
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Projects</div>
 
- [2] WAREHOUSE VISION
-  > FastAPI inference service for
-    TensorFlow defect-detection model
-  > Single/batch APIs, SQLite audit log
-    & React defect analytics dashboard
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">01. Roam — Voice AI &amp; Open-Data Trip Planner</span>
+                        <a class="term-link" href="https://roam-v2-beta.vercel.app" target="_blank" rel="noopener noreferrer">roam-v2-beta.vercel.app</a>
+                    </div>
+                    <div class="term-tech">Python, FastAPI, Whisper, Llama 3.3 (Groq), LibSQL, Next.js</div>
+                    <ul class="term-list">
+                        <li>Built a voice itinerary planner: Whisper converts speech to text and Llama 3.3 (via Groq) uses tool calling to plan the trip.</li>
+                        <li>Built a FastAPI service syncing 13 keyless open-data APIs (OpenStreetMap Overpass, Wikidata, Wikipedia, Wikimedia Commons) into one normalized LibSQL store.</li>
+                        <li>Wrote an async ingestion pipeline handling mismatched schemas and missing fields across sources.</li>
+                    </ul>
+                </div>
 
- [3] DENTRACK (dentrack-ten.vercel.app)
-  > Clinic ops (Next.js, TS, Express,
-    Radix UI) with validated REST APIs
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">02. Warehouse Vision — Defect Detection &amp; Audit Platform</span>
+                    </div>
+                    <div class="term-tech">Python, TensorFlow, FastAPI, SQLite, React</div>
+                    <ul class="term-list">
+                        <li>Built a FastAPI inference service for a TensorFlow defect-detection model with single and batch prediction endpoints.</li>
+                        <li>Logged every request to SQLite for auditing and built a React dashboard for defect analytics on the logged results.</li>
+                    </ul>
+                </div>
 
- [4] WAYLINE (WayLine-MajorProject)
-  > Offline P2P PWA: WebRTC DataChannels
-    + FSK acoustic modem (Web Audio API)
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">03. DenTrack — Clinic Management System</span>
+                        <a class="term-link" href="https://dentrack-ten.vercel.app" target="_blank" rel="noopener noreferrer">dentrack-ten.vercel.app</a>
+                    </div>
+                    <div class="term-tech">Next.js, TypeScript, Express, Radix UI</div>
+                    <ul class="term-list">
+                        <li>Built a clinic management tool for patient records, treatment workflows, and appointment scheduling.</li>
+                        <li>Designed modular Express REST endpoints with validated forms and client-side caching.</li>
+                    </ul>
+                </div>
 
- [5] IKIGAI (s-parkar/ikigai)
-  > 6-crate Rust RTSP stitching (<30ms)
-    + YOLOv8 Kalman virtual PTZ (1080p)
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">04. WayLine — Offline Acoustic &amp; Mesh PWA</span>
+                    </div>
+                    <div class="term-tech">React, TypeScript, WebRTC, Web Audio API, Node.js (ws)</div>
+                    <ul class="term-list">
+                        <li>Built an offline-first PWA for peer-to-peer messaging using WebRTC DataChannels, with an FSK acoustic modem on the Web Audio API to send data over speaker and microphone.</li>
+                    </ul>
+                </div>
 
- [6] ATTEND-AI
-  > WebSockets, SQLite audit trails &
-    Docker multi-container services
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">05. Ikigai — Autonomous Sports Broadcasting</span>
+                        <span class="term-card-meta">s-parkar/ikigai</span>
+                    </div>
+                    <div class="term-tech">Rust (6 crates), Python 3.11, YOLOv8, PyTorch, OpenCV, FFmpeg</div>
+                    <ul class="term-list">
+                        <li>Stitches dual RTSP feeds into a 1080p panoramic stream (&lt;30ms) with homography, multi-band blending, and Kalman virtual PTZ tracking.</li>
+                    </ul>
+                </div>
 
- [7] SPANDAN.SYS (portfolio_new)
-  > Three.js 3D CRT terminal + games
-`;
-            this.addOutput(projects, '');
-        } else {
-            const projects = `
-┌──────────────────────────────────────────────────────────────┐
-│                       PROJECTS                               │
-└──────────────────────────────────────────────────────────────┘
-
-  [01] ROAM — Voice AI & Open-Data Travel Engine
-  ──────────────────────────────────────────────────────────────
-  > Voice itinerary planner: Whisper STT + Llama 3.3 (via Groq)
-    tool calling over a normalized LibSQL store
-  > FastAPI async ingestion syncing 13 keyless open-data APIs
-    (OSM Overpass, Wikidata, Wikipedia, Wikimedia Commons)
-  > Tech: Python, FastAPI, Whisper, Llama 3.3, LibSQL, Next.js
-  > Live: https://roam-v2-beta.vercel.app
-
-  [02] WAREHOUSE VISION — Defect Detection & Audit Platform
-  ──────────────────────────────────────────────────────────────
-  > FastAPI inference service for a TensorFlow defect-detection
-    model with single and batch prediction endpoints
-  > Logged every request to SQLite for auditing + React defect
-    analytics dashboard
-  > Tech: Python, TensorFlow, FastAPI, SQLite, React
-
-  [03] DENTRACK — Clinic Management System
-  ──────────────────────────────────────────────────────────────
-  > Patient records, treatment workflows & scheduling with modular
-    Express REST endpoints, validated forms & client caching
-  > Tech: Next.js, TypeScript, Express, Radix UI
-  > Live: https://dentrack-ten.vercel.app
-
-  [04] WAYLINE — Offline Emergency Acoustic & Mesh PWA
-  ──────────────────────────────────────────────────────────────
-  > Offline-first PWA for P2P messaging via WebRTC DataChannels
-    & ultrasonic FSK acoustic modem (Web Audio API, speaker/mic)
-  > Tech: React, TypeScript, WebRTC, Web Audio API, Node.js (ws)
-
-  [05] IKIGAI — Autonomous Sports Broadcasting (s-parkar/ikigai)
-  ──────────────────────────────────────────────────────────────
-  > 6-crate Rust + Python engine stitching dual RTSP feeds into
-    a 1080p panorama (<30ms) with homography & YOLOv8 Kalman PTZ
-  > Tech: Rust (6 crates), Python 3.11, YOLOv8, PyTorch, OpenCV
-
-  [06] ATTEND-AI & [07] SPANDAN.SYS (portfolio_new)
-  ──────────────────────────────────────────────────────────────
-  > Attend-Ai: WebSockets, SQLite audit trails, Docker services
-  > SPANDAN.SYS: Three.js CRT terminal (this live portfolio)
-`;
-            this.addOutput(projects, '');
-        }
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">06. Attend-Ai &amp; SPANDAN.SYS</span>
+                        <span class="term-card-meta">Additional Systems</span>
+                    </div>
+                    <ul class="term-list">
+                        <li>Attend-Ai: Real-time attendance platform with WebSockets, SQLite audit trails, and Dockerized multi-container services.</li>
+                        <li>SPANDAN.SYS: This 3D CRT terminal portfolio built with Three.js, CSS3DRenderer, and playable mini-games.</li>
+                    </ul>
+                </div>
+            </div>
+        `);
     }
 
     cmdExperience() {
-        if (this.isMobile) {
-            const experience = `
- WORK EXPERIENCE
- ───────────────
- AI-ML VIRTUAL INTERN
- Google (via EduSkills)
- Dec 2025 - Jan 2026
- • Benchmarked model-serving pipelines
-   & audited API schemas under load
- • Preprocessed datasets (TensorFlow &
-   Scikit-Learn) + regression fixtures
-   and documented data contracts
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Work Experience</div>
 
- WEB DEVELOPMENT INTERN
- V2V EdTech | Jun 2023 - Aug 2023
- • Built PHP & MySQL modules, lifting
-   data & query efficiency by 20%
-`;
-            this.addOutput(experience, '');
-        } else {
-            const experience = `
-┌──────────────────────────────────────────────────────────────┐
-│                    WORK EXPERIENCE                           │
-└──────────────────────────────────────────────────────────────┘
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">AI-ML Virtual Intern — Google (via EduSkills)</span>
+                        <span class="term-card-meta">Dec 2025 – Jan 2026</span>
+                    </div>
+                    <ul class="term-list">
+                        <li>Benchmarked model-serving pipelines and audited API response schemas under simulated load.</li>
+                        <li>Preprocessed structured datasets with TensorFlow and Scikit-Learn for evaluation workflows; wrote test fixtures to catch regressions and documented data contracts.</li>
+                    </ul>
+                </div>
 
-  ┌────────────────────────────────────────────────────────────┐
-  │ AI-ML VIRTUAL INTERN                                       │
-  │ Google (via EduSkills) | Dec 2025 – Jan 2026               │
-  ├────────────────────────────────────────────────────────────┤
-  │ • Benchmarked model-serving pipelines and audited API      │
-  │   response schemas under simulated load                    │
-  │ • Preprocessed structured datasets with TensorFlow and     │
-  │   Scikit-Learn for evaluation workflows; wrote test        │
-  │   fixtures and documented data contracts                   │
-  └────────────────────────────────────────────────────────────┘
-
-  ┌────────────────────────────────────────────────────────────┐
-  │ WEB DEVELOPMENT INTERN                                     │
-  │ V2V EdTech | Jun 2023 – Aug 2023                           │
-  ├────────────────────────────────────────────────────────────┤
-  │ • Built PHP and MySQL modules, improving data handling     │
-  │   and query efficiency by 20%                              │
-  └────────────────────────────────────────────────────────────┘
-`;
-            this.addOutput(experience, '');
-        }
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">Web Development Intern — V2V EdTech</span>
+                        <span class="term-card-meta">Jun 2023 – Aug 2023</span>
+                    </div>
+                    <ul class="term-list">
+                        <li>Built PHP and MySQL modules, improving data handling and query efficiency by 20%.</li>
+                    </ul>
+                </div>
+            </div>
+        `);
     }
 
     cmdEducation() {
-        if (this.isMobile) {
-            const education = `
- EDUCATION & ACHIEVEMENTS
- ────────────────────────
- B.TECH, INFORMATION TECHNOLOGY
- Shah & Anchor Kutchhi Engineering
- College, Mumbai | 2024 - 2027
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Education &amp; Achievements</div>
 
- DIPLOMA, COMPUTER ENGINEERING
- Government Polytechnic, Thane
- 2021 - 2024 | Score: 90.00%
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">Shah &amp; Anchor Kutchhi Engineering College</span>
+                        <span class="term-card-meta">Mumbai, MH  |  2024 – 2027</span>
+                    </div>
+                    <div>B.Tech, Information Technology</div>
+                </div>
 
- ACHIEVEMENTS
- • Winner, Ideathon 2026
- • Smart India Hackathon: core team
-   member (prototype & documentation)
-`;
-            this.addOutput(education, '');
-        } else {
-            const education = `
-┌──────────────────────────────────────────────────────────────┐
-│                 EDUCATION & ACHIEVEMENTS                     │
-└──────────────────────────────────────────────────────────────┘
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">Government Polytechnic</span>
+                        <span class="term-card-meta">Thane, MH  |  2021 – 2024</span>
+                    </div>
+                    <div>Diploma, Computer Engineering (90.00%)</div>
+                </div>
 
-  B.TECH, INFORMATION TECHNOLOGY
-  ─────────────────────────────────────────────────────────────
-  Shah & Anchor Kutchhi Engineering College | Mumbai, MH
-  2024 – 2027
-
-  DIPLOMA, COMPUTER ENGINEERING
-  ─────────────────────────────────────────────────────────────
-  Government Polytechnic | Thane, MH
-  2021 – 2024 | Percentage: 90.00%
-
-  ─────────────────────────────────────────────────────────────
-
-  ACHIEVEMENTS
-  ────────────
-  • Winner, Ideathon 2026
-  • Smart India Hackathon: core team member; built prototype
-    and wrote project documentation
-`;
-            this.addOutput(education, '');
-        }
+                <div class="term-card">
+                    <div class="term-card-head">
+                        <span class="term-card-title">Achievements</span>
+                    </div>
+                    <ul class="term-list">
+                        <li>Winner, Ideathon 2026.</li>
+                        <li>Smart India Hackathon: core team member; built prototype and wrote project documentation.</li>
+                    </ul>
+                </div>
+            </div>
+        `);
     }
 
     cmdContact() {
-        if (this.isMobile) {
-            const contact = `
- CONTACT INFO
- ────────────
- EMAIL:    parkarspandan@gmail.com
- PHONE:    +91 85915 63103
- LOCATION: Kalyan, Maharashtra, India
- GITHUB:   github.com/s-parkar
- WEB:      portfolio-new-eight-smoky
-           .vercel.app
-`;
-            this.addOutput(contact, '');
-        } else {
-            const contact = `
-┌──────────────────────────────────────────────────────────────┐
-│                    CONTACT INFO                              │
-└──────────────────────────────────────────────────────────────┘
-
-  EMAIL
-     parkarspandan@gmail.com
-
-  PHONE
-     +91 85915 63103
-
-  LOCATION
-     Kalyan, Maharashtra, India
-
-  GITHUB
-     https://github.com/s-parkar
-
-  LIVE PORTFOLIO
-     https://portfolio-new-eight-smoky.vercel.app
-`;
-            this.addOutput(contact, '');
-        }
+        this.addHtmlOutput(`
+            <div class="term-section">
+                <div class="term-section-title">Contact Information</div>
+                <div class="term-kv">
+                    <span class="term-kv-label">Email</span>
+                    <a class="term-link" href="mailto:parkarspandan@gmail.com">parkarspandan@gmail.com</a>
+                    <span class="term-kv-label">Phone</span>
+                    <span>+91 85915 63103</span>
+                    <span class="term-kv-label">Location</span>
+                    <span>Kalyan, Maharashtra, India</span>
+                    <span class="term-kv-label">GitHub</span>
+                    <a class="term-link" href="https://github.com/s-parkar" target="_blank" rel="noopener noreferrer">https://github.com/s-parkar</a>
+                    <span class="term-kv-label">Portfolio</span>
+                    <a class="term-link" href="https://portfolio-new-eight-smoky.vercel.app" target="_blank" rel="noopener noreferrer">https://portfolio-new-eight-smoky.vercel.app</a>
+                </div>
+            </div>
+        `);
     }
 
     cmdClear() {
@@ -727,15 +591,19 @@ export class TerminalPortfolio {
 
     cmdSudo(args) {
         if (args === 'hire-me') {
-            this.addOutput(`
-╔══════════════════════════════════════════════════════════════╗
-║  SPANDAN PARKAR — OPEN TO SWE / FULL-STACK / AI-ML ROLES     ║
-╠══════════════════════════════════════════════════════════════╣
-║  Email:   parkarspandan@gmail.com                            ║
-║  Phone:   +91 85915 63103                                    ║
-║  GitHub:  https://github.com/s-parkar                        ║
-╚══════════════════════════════════════════════════════════════╝
-`, 'highlight');
+            this.addHtmlOutput(`
+                <div class="term-section">
+                    <div class="term-section-title">Spandan Parkar — Open to SWE / Full-Stack / AI-ML Roles</div>
+                    <div class="term-kv">
+                        <span class="term-kv-label">Email</span>
+                        <a class="term-link" href="mailto:parkarspandan@gmail.com">parkarspandan@gmail.com</a>
+                        <span class="term-kv-label">Phone</span>
+                        <span>+91 85915 63103</span>
+                        <span class="term-kv-label">GitHub</span>
+                        <a class="term-link" href="https://github.com/s-parkar" target="_blank" rel="noopener noreferrer">https://github.com/s-parkar</a>
+                    </div>
+                </div>
+            `);
         } else {
             this.addOutput('Nice try, but you need root privileges for that!', 'error');
         }
@@ -747,6 +615,16 @@ export class TerminalPortfolio {
         line.textContent = text;
         this.output.appendChild(line);
         this.scrollToBottom();
+        return line;
+    }
+
+    addHtmlOutput(html, className = '') {
+        const block = document.createElement('div');
+        block.className = `output-line term-rich ${className}`;
+        block.innerHTML = html;
+        this.output.appendChild(block);
+        this.scrollToBottom();
+        return block;
     }
 
     async typeOutput(text, className = '', speed = 30) {

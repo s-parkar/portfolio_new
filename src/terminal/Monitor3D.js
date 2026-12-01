@@ -242,7 +242,7 @@ class Monitor3D {
         // Scale and position to match the 3D screen (2.6 units wide / 800px = 0.00325)
         // CSS3DObject uses pixel units, so we scale down
         this.cssObject.scale.set(0.00325, 0.00325, 0.00325);
-        this.cssObject.position.set(0, 0.35, 0.94); // Moved slightly forward to avoid z-fighting
+        this.cssObject.position.set(0, 0.31, 0.94); // Centered cleanly inside bezel
 
         // Add to monitor group so it rotates with the monitor
         this.monitor.add(this.cssObject);
@@ -251,9 +251,9 @@ class Monitor3D {
     updateCameraFraming() {
         if (!this.camera) return;
         const aspect = window.innerWidth / window.innerHeight;
-        // Keep the monitor large on widescreen while preventing horizontal clipping on narrower viewports
+        // Keep the monitor large on widescreen while keeping stand + bezel cleanly framed
         const minZForWidth = 0.85 + 3.6 / (2 * Math.tan(Math.PI / 8) * Math.max(aspect, 0.6));
-        this.camera.position.set(0, 0.12, Math.max(4.3, minZForWidth));
+        this.camera.position.set(0, 0.08, Math.max(4.45, minZForWidth));
     }
 
     setupEventListeners() {
