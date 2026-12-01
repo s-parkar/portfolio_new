@@ -158,10 +158,10 @@ export class TerminalPortfolio {
                 this.cmdGame(args[0]);
                 break;
             case 'whoami':
-                this.addOutput('guest - but you could be my next employer! ;)', 'highlight');
+                this.addOutput('guest@spandan — viewing Spandan Parkar (SWE / Full-Stack / AI-ML) portfolio.', 'highlight');
                 break;
             case 'ls':
-                this.addOutput('about.txt  skills.dat  projects/  experience.log  contact.info  snake.exe  defender.exe', '');
+                this.addOutput('about.txt  skills.dat  projects/  experience.log  education.rec  contact.info  snake.exe  defender.exe  tetris.exe', '');
                 break;
             case 'cat':
                 if (args[0]) {
@@ -235,9 +235,9 @@ export class TerminalPortfolio {
     async bootSequence() {
         await this.typeOutput('Initializing SPANDAN.SYS...', 'info', 10);
         await this.delay(100);
-        await this.typeOutput('Loading personality modules...', 'info', 10);
+        await this.typeOutput('Loading systems, full-stack & AI-ML modules...', 'info', 10);
         await this.delay(50);
-        await this.typeOutput('Mounting portfolio data...', 'info', 10);
+        await this.typeOutput('Mounting portfolio & repository index...', 'info', 10);
         await this.delay(50);
         await this.typeOutput('System ready.\n', 'info', 10);
         await this.delay(100);
@@ -258,7 +258,8 @@ export class TerminalPortfolio {
   ▀▀▀ █▀▀▀ ▀░░▀ ▀░░▀ ▀▀▀░ ▀░░▀ ▀░░▀
   
   ┌──────────────────────────────────┐
-  │  Dev Portfolio Terminal v1.1     │
+  │  Spandan Parkar | SWE & AI-ML    │
+  │  Portfolio Terminal v1.2         │
   └──────────────────────────────────┘
 `;
             this.addOutput(mobileBanner, 'ascii-art');
@@ -272,10 +273,11 @@ export class TerminalPortfolio {
  ███████║██║     ██║  ██║██║ ╚████║██████╔╝██║  ██║██║ ╚████║
  ╚══════╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
                                                               
-          ┌─────────────────────────────────────┐
-          │  DEVELOPER PORTFOLIO TERMINAL v1.1  │
-          │  Type 'help' for available commands │
-          └─────────────────────────────────────┘
+       ┌───────────────────────────────────────────────┐
+       │  SPANDAN PARKAR — PORTFOLIO TERMINAL v1.2     │
+       │  SWE Intern | Full-Stack | AI-ML Systems      │
+       │  Type 'help' for available commands           │
+       └───────────────────────────────────────────────┘
 `;
             this.addOutput(banner, 'ascii-art');
         }
@@ -290,16 +292,16 @@ export class TerminalPortfolio {
             const help = `
  AVAILABLE COMMANDS
  ──────────────────
- about       - Who am I?
+ about       - Profile & summary
  skills      - Technical skills
- projects    - Notable projects
- experience  - Work history
- education   - Academic background
- contact     - Contact info
- game        - Play games
- clear       - Clear screen
- theme       - Change color
- help        - Show this message
+ projects    - Key engineering projects
+ experience  - Internship history
+ education   - Education & awards
+ contact     - Contact details
+ game        - Interactive mini-games
+ clear       - Clear terminal
+ theme       - Switch color theme
+ help        - Show this menu
 `;
             this.addOutput(help, '');
         } else {
@@ -307,15 +309,15 @@ export class TerminalPortfolio {
 ╔══════════════════════════════════════════════════════════════╗
 ║                    AVAILABLE COMMANDS                        ║
 ╠══════════════════════════════════════════════════════════════╣
-║  about       │  Who am I? Personal introduction              ║
-║  skills      │  Technical skills & proficiency levels        ║
-║  projects    │  Portfolio of notable projects                ║
-║  experience  │  Professional work history                    ║
-║  education   │  Academic background                          ║
-║  contact     │  How to reach me                              ║
+║  about       │  Profile, target roles & engineering focus    ║
+║  skills      │  Languages, AI/CV, full-stack & tooling       ║
+║  projects    │  Flagship engineering & shipped projects      ║
+║  experience  │  Internship experience & impact               ║
+║  education   │  Academic background & achievements           ║
+║  contact     │  Email, phone, GitHub & live links            ║
 ║  game        │  Play Terminal Games (Snake/Defender/Tetris)  ║
 ║  clear       │  Clear the terminal screen                    ║
-║  theme       │  Change color (green/amber/white/cyan)        ║
+║  theme       │  Change color (amber/green/white/cyan)        ║
 ║  help        │  Show this help message                       ║
 ╚══════════════════════════════════════════════════════════════╝
 `;
@@ -332,10 +334,12 @@ export class TerminalPortfolio {
  Target:   SWE Intern / Full-Stack / AI-ML
  Location: Kalyan, Maharashtra, India
 
- Builder focused on low-level systems
- (Rust, CV), distributed web apps
- (WebRTC, WebSockets, Docker), and
- agent-first engineering workflows.
+ Builder with systems, full-stack &
+ applied AI fundamentals:
+ • 6-crate Rust RTSP stitching & YOLOv8
+ • Ultrasonic FSK & WebRTC offline PWA
+ • FastAPI, Next.js, Docker & WebSockets
+ • Winner, Ideathon 2026 | SIH Core Team
 `;
             this.addOutput(about, '');
         } else {
@@ -351,13 +355,14 @@ export class TerminalPortfolio {
   ─────────────────────────────────────────────────────────────
 
   Builder with strong systems, full-stack, and applied AI
-  fundamentals — shipping real systems beyond notebooks:
+  fundamentals — shipping production code beyond notebooks:
 
-  • Low-level systems & CV: 6-crate Rust RTSP stitching engine
-    and ultrasonic acoustic transmission via Web Audio API.
-  • Production web & distributed apps: 14-API data pipelines,
-    WebRTC mesh, WebSockets, SQLite trails, Docker services.
-  • Agent-first workflows: AGENTS.md specs & strict test suites.
+  • Systems & CV: 6-crate Rust RTSP panoramic stitching engine
+    (ikigai) and ultrasonic Web Audio FSK modem (WayLine).
+  • Full-Stack & Data: 14-API async FastAPI/LibSQL pipelines
+    (Roam), TensorFlow audit services, Next.js & Docker apps.
+  • Agent-First & Recognition: AGENTS.md/CLAUDE.md workflows,
+    Winner Ideathon 2026, Smart India Hackathon core member.
 
   ─────────────────────────────────────────────────────────────
 `;
@@ -371,17 +376,25 @@ export class TerminalPortfolio {
  TECHNICAL SKILLS
  ────────────────
  LANGUAGES
- • Rust, Python 3.11, TypeScript, JS
+ • Rust, Python, TypeScript, JS, SQL, PHP
 
- SYSTEMS & AI / CV
- • YOLOv8, PyTorch, OpenCV, FFmpeg
- • RTSP, Kalman Filter, Homography
- • Web Audio API (FSK), WebRTC
+ BACKEND & DATA
+ • FastAPI, Node.js, Express, REST APIs
+ • WebSockets, PostgreSQL, MySQL
+ • SQLite, LibSQL, Supabase
 
- WEB & INFRA
- • React 19, Vite, Tailwind, Three.js
- • Node.js, WebSockets (ws), PWA
- • Docker, SQLite, IndexedDB, Git
+ FRONTEND
+ • Next.js, React, Tailwind, Radix UI
+ • Vite, Three.js, PWA / IndexedDB
+
+ AI / CV & SYSTEMS
+ • YOLOv8, PyTorch, TensorFlow, OpenCV
+ • FFmpeg/RTSP, WebRTC, Web Audio (FSK)
+ • Whisper, Llama 3.3 (Groq)
+
+ TOOLS & WORKFLOW
+ • Git, GitHub, Docker, Linux, Postman
+ • Claude Code, Cursor, AGENTS.md
 `;
             this.addOutput(skills, '');
         } else {
@@ -392,23 +405,28 @@ export class TerminalPortfolio {
 
   LANGUAGES
   ─────────
-  Rust | Python 3.11 | TypeScript | JavaScript
+  Rust | Python | TypeScript | JavaScript | SQL | PHP
 
-  SYSTEMS, CV & PROTOCOLS
-  ───────────────────────
-  • Ultralytics YOLOv8, PyTorch, OpenCV, NumPy, FFmpeg/RTSP
-  • Homography, Multi-Band Blending, Kalman Virtual PTZ
+  BACKEND & DATA
+  ──────────────
+  • FastAPI, Node.js, Express, REST APIs, WebSockets (ws)
+  • PostgreSQL, MySQL, SQLite, LibSQL, Supabase
+
+  FRONTEND
+  ────────
+  • Next.js, React (19), Tailwind CSS, Radix UI
+  • Vite, Three.js, Service Workers (PWA), IndexedDB
+
+  AI / CV & SYSTEMS
+  ─────────────────
+  • Ultralytics YOLOv8, PyTorch, TensorFlow, OpenCV, NumPy
+  • FFmpeg/RTSP, Homography, Kalman Virtual PTZ, Whisper, Groq
   • Web Audio API (18-20kHz FSK Modem), WebRTC DataChannels
 
-  FRONTEND & BACKEND
-  ──────────────────
-  • React 19, Vite, Tailwind CSS, Three.js, CustomTkinter
-  • Node.js, WebSockets (ws), Service Workers, IndexedDB
-
-  INFRASTRUCTURE & WORKFLOW
-  ─────────────────────────
-  • Docker (Multi-Container), SQLite, Git
-  • Agent Specs (AGENTS.md, CLAUDE.md) & Test Fixtures
+  TOOLS & WORKFLOW
+  ────────────────
+  • Git, GitHub, Docker (Multi-Container), Linux, Postman
+  • Claude Code, Cursor, AGENTS.md, CLAUDE.md, Test Fixtures
 `;
             this.addOutput(skills, '');
         }
@@ -420,25 +438,31 @@ export class TerminalPortfolio {
  PROJECTS
  ────────
  [1] IKIGAI (s-parkar/ikigai)
-  > Autonomous Sports Broadcasting
   > 6-crate Rust RTSP stitching (<30ms)
-    + YOLOv8 Kalman virtual PTZ
+    + YOLOv8 Kalman virtual PTZ (1080p)
 
  [2] WAYLINE (WayLine-MajorProject)
-  > Offline Disaster Mesh PWA
-  > Ultrasonic FSK (18-20kHz) + WebRTC
-    + React 19, TS, Node ws relay
+  > Offline disaster PWA: WebRTC mesh +
+    18-20kHz FSK audio modem (React/TS)
 
  [3] ROAM
-  > 14 open-data APIs pipeline
-    (zero commercial keys)
+  > FastAPI syncing 14 open-data APIs
+    to LibSQL + Whisper/Llama 3.3 voice
 
- [4] ATTEND-AI
-  > WebSockets, SQLite audit trails,
+ [4] WAREHOUSE VISION
+  > FastAPI + TensorFlow inference API
+    + SQLite audit log + React dashboard
+
+ [5] DENTRACK
+  > Clinic ops (Next.js, TS, Express,
+    Radix UI) with validated REST APIs
+
+ [6] ATTEND-AI
+  > WebSockets, SQLite audit trails &
     Docker multi-container services
 
- [5] SPANDAN.SYS (portfolio_new)
-  > Three.js CRT terminal + games
+ [7] SPANDAN.SYS (portfolio_new)
+  > Three.js 3D CRT terminal + games
 `;
             this.addOutput(projects, '');
         } else {
@@ -449,34 +473,46 @@ export class TerminalPortfolio {
 
   [01] IKIGAI — Autonomous Sports Broadcasting (s-parkar/ikigai)
   ──────────────────────────────────────────────────────────────
-  > Dual smartphone RTSP feeds stitched into 1080p panorama
-    in a 6-crate Rust workspace with sub-30ms latency
-  > YOLOv8 ball tracking + Kalman-filtered virtual PTZ
-  > Stack: Rust (6 crates), Python 3.11, PyTorch, OpenCV, FFmpeg
+  > 6-crate Rust + Python engine stitching dual RTSP phone feeds
+    into a 1080p panoramic stream with sub-30ms latency
+  > Homography, multi-band blending, YOLOv8 + Kalman virtual PTZ
+  > Tech: Rust, Python 3.11, YOLOv8, PyTorch, OpenCV, FFmpeg
 
   [02] WAYLINE — Emergency Acoustic & Mesh PWA (WayLine-Major)
   ──────────────────────────────────────────────────────────────
-  > Offline-first disaster comms with zero internet/cellular
-  > Ultrasonic FSK acoustic modem (18-20kHz Web Audio API),
-    WebRTC DataChannels, QR handshake, IndexedDB & ws relay
-  > Stack: React 19, TypeScript 5.7, Vite, Tailwind, Node.js
+  > Offline-first disaster PWA with zero internet or cellular
+  > 18-20kHz FSK acoustic modem (Web Audio API), WebRTC mesh,
+    QR handshake, IndexedDB & Node.js ws signaling relay
+  > Tech: React 19, TypeScript 5.7, Vite, Tailwind, WebRTC
 
-  [03] ROAM — Open-Data Ingestion Pipeline
+  [03] ROAM — Voice AI & Open-Data Pipeline
   ──────────────────────────────────────────────────────────────
-  > Cross-references 14 open-data APIs with zero commercial keys
+  > Async FastAPI pipeline syncing 14 open-data APIs (Overpass,
+    Wikidata, Wikipedia, Commons) into normalized LibSQL store
+  > Voice itinerary planner via Whisper STT & Llama 3.3 tools
+  > Tech: FastAPI, LibSQL, Next.js, TypeScript, Groq
 
-  [04] ATTEND-AI — Distributed Attendance & Audit Platform
+  [04] WAREHOUSE VISION — Defect Analytics Platform
   ──────────────────────────────────────────────────────────────
-  > Real-time WebSockets, SQLite audit trails, Dockerized
-    multi-container services
+  > FastAPI single & batch inference endpoints with SQLite audit
+    logging per request + React analytics dashboard
+  > Tech: FastAPI, TensorFlow, SQLite, React
 
-  [05] SPANDAN.SYS — Retro 3D CRT Portfolio (portfolio_new)
+  [05] DENTRACK — Clinic Management System
+  ──────────────────────────────────────────────────────────────
+  > Patient records, treatment workflows & scheduling with modular
+    Express REST endpoints, validated forms & client caching
+  > Tech: Next.js, TypeScript, Express, Radix UI
+
+  [06] ATTEND-AI — Real-Time Attendance & Audit Services
+  ──────────────────────────────────────────────────────────────
+  > WebSockets, SQLite audit trails & Dockerized multi-container
+    services
+
+  [07] SPANDAN.SYS — Retro 3D CRT Portfolio (portfolio_new)
   ──────────────────────────────────────────────────────────────
   > Three.js + CSS3D monitor + Snake, Defender & Tetris
   > Live: https://portfolio-new-eight-smoky.vercel.app
-
-  ──────────────────────────────────────────────────────────────
-  Use 'contact' to connect or visit github.com/s-parkar
 `;
             this.addOutput(projects, '');
         }
@@ -485,52 +521,44 @@ export class TerminalPortfolio {
     cmdExperience() {
         if (this.isMobile) {
             const experience = `
- ENGINEERING EXPERIENCE
- ──────────────────────
- TARGET: SWE Intern / Full-Stack / AI-ML
+ WORK EXPERIENCE
+ ───────────────
+ AI-ML VIRTUAL INTERN
+ Google (via EduSkills)
+ Dec 2025 - Jan 2026
+ • Benchmarked model-serving pipelines
+   & audited API schemas under load
+ • Built regression test fixtures &
+   documented service data contracts
 
- SYSTEMS & CV (ikigai)
- • 6-crate Rust RTSP stitching engine
- • Sub-30ms homography & blending
- • YOLOv8 + Kalman virtual PTZ
-
- DISTRIBUTED WEB (WayLine/Roam/Attend)
- • Web Audio FSK modem & WebRTC mesh
- • 14-API ingestion pipeline (Roam)
- • WebSockets + SQLite + Docker
-
- AGENT-FIRST WORKFLOWS
- • AGENTS.md / CLAUDE.md specs & tests
+ WEB DEVELOPMENT INTERN
+ V2V EdTech | Jun 2023 - Aug 2023
+ • Built PHP & MySQL modules, lifting
+   data & query efficiency by 20%
 `;
             this.addOutput(experience, '');
         } else {
             const experience = `
 ┌──────────────────────────────────────────────────────────────┐
-│                  ENGINEERING EXPERIENCE                      │
+│                    WORK EXPERIENCE                           │
 └──────────────────────────────────────────────────────────────┘
 
-  Targeting: Software Engineering Intern / Full-Stack / AI-ML
-
   ┌────────────────────────────────────────────────────────────┐
-  │ SYSTEMS & COMPUTER VISION  (ikigai)                        │
+  │ AI-ML VIRTUAL INTERN                                       │
+  │ Google (via EduSkills) | Dec 2025 – Jan 2026               │
   ├────────────────────────────────────────────────────────────┤
-  │ • Architected 6-crate Rust + Python broadcasting engine    │
-  │ • Synced & stitched dual RTSP streams at 1080p (<30ms)     │
-  │ • Implemented homography, multi-band blending & YOLOv8 PTZ │
+  │ • Benchmarked model-serving pipelines and audited API      │
+  │   response schemas under simulated load                    │
+  │ • Wrote test fixtures to catch regressions and documented  │
+  │   data contracts between services                          │
   └────────────────────────────────────────────────────────────┘
 
   ┌────────────────────────────────────────────────────────────┐
-  │ OFFLINE-FIRST & DISTRIBUTED WEB  (WayLine, Roam, Attend-Ai)│
+  │ WEB DEVELOPMENT INTERN                                     │
+  │ V2V EdTech | Jun 2023 – Aug 2023                           │
   ├────────────────────────────────────────────────────────────┤
-  │ • Built 18-20kHz FSK acoustic modem + WebRTC mesh PWA      │
-  │ • Cross-referenced 14 open-data APIs without paid keys     │
-  │ • Shipped WebSockets, SQLite audit logs & Docker services  │
-  └────────────────────────────────────────────────────────────┘
-
-  ┌────────────────────────────────────────────────────────────┐
-  │ AGENT-FIRST ENGINEERING                                    │
-  ├────────────────────────────────────────────────────────────┤
-  │ • Structured AGENTS.md / CLAUDE.md specs & test fixtures   │
+  │ • Built PHP and MySQL modules, improving data handling     │
+  │   and query efficiency by 20%                              │
   └────────────────────────────────────────────────────────────┘
 `;
             this.addOutput(experience, '');
@@ -540,32 +568,45 @@ export class TerminalPortfolio {
     cmdEducation() {
         if (this.isMobile) {
             const education = `
- EDUCATION
- ─────────
- B.TECH IN INFORMATION TECHNOLOGY
+ EDUCATION & ACHIEVEMENTS
+ ────────────────────────
+ B.TECH, INFORMATION TECHNOLOGY
  Shah & Anchor Kutchhi Engineering
- College | 2024 - 2027
+ College, Mumbai | 2024 - 2027
 
- DIPLOMA IN COMPUTER ENGINEERING
- Government Polytechnic Thane
+ DIPLOMA, COMPUTER ENGINEERING
+ Government Polytechnic, Thane
  2021 - 2024 | Score: 90.00%
+
+ ACHIEVEMENTS
+ • Winner, Ideathon 2026
+ • Smart India Hackathon: core team
+   member (prototype & documentation)
 `;
             this.addOutput(education, '');
         } else {
             const education = `
 ┌──────────────────────────────────────────────────────────────┐
-│                      EDUCATION                               │
+│                 EDUCATION & ACHIEVEMENTS                     │
 └──────────────────────────────────────────────────────────────┘
 
-  B.TECH IN INFORMATION TECHNOLOGY
+  B.TECH, INFORMATION TECHNOLOGY
   ─────────────────────────────────────────────────────────────
-  Shah & Anchor Kutchhi Engineering College
+  Shah & Anchor Kutchhi Engineering College | Mumbai, MH
   2024 – 2027
 
-  DIPLOMA IN COMPUTER ENGINEERING
+  DIPLOMA, COMPUTER ENGINEERING
   ─────────────────────────────────────────────────────────────
-  Government Polytechnic Thane
+  Government Polytechnic | Thane, MH
   2021 – 2024 | Percentage: 90.00%
+
+  ─────────────────────────────────────────────────────────────
+
+  ACHIEVEMENTS
+  ────────────
+  • Winner, Ideathon 2026
+  • Smart India Hackathon: core team member; built prototype
+    and wrote project documentation
 `;
             this.addOutput(education, '');
         }
@@ -638,14 +679,11 @@ export class TerminalPortfolio {
         if (args === 'hire-me') {
             this.addOutput(`
 ╔══════════════════════════════════════════════════════════════╗
-║                                                              ║
-║   🎉 CONGRATULATIONS! You've unlocked the secret command!   ║
-║                                                              ║
-║   I'd love to work with you!                                 ║
-║   Let's build something amazing together.                    ║
-║                                                              ║
-║   Email me: parkarspandan@gmail.com                          ║
-║                                                              ║
+║  SPANDAN PARKAR — OPEN TO SWE / FULL-STACK / AI-ML ROLES     ║
+╠══════════════════════════════════════════════════════════════╣
+║  Email:   parkarspandan@gmail.com                            ║
+║  Phone:   +91 85915 63103                                    ║
+║  GitHub:  https://github.com/s-parkar                        ║
 ╚══════════════════════════════════════════════════════════════╝
 `, 'highlight');
         } else {
