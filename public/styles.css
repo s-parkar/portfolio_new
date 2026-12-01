@@ -143,9 +143,12 @@ body {
 }
 
 .ascii-art {
-  font-size: 11px;
-  line-height: 1.1;
-  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.15;
+  width: fit-content;
+  margin: 4px auto 8px;
+  white-space: pre;
+  text-align: left;
 }
 
 #input-line {
@@ -251,6 +254,14 @@ body {
   text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
 }
 
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
 #system-specs {
   color: #fff;
   border-bottom: 1px solid #444;
@@ -296,12 +307,28 @@ body.mobile-mode #terminal-wrapper {
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   margin: 0;
   padding: 0;
   border-radius: 0;
   transform: none !important;
   /* Override CSS3D transforms */
   z-index: 1000;
+}
+
+body.mobile-mode .desktop-only {
+  display: none;
+}
+
+body.mobile-mode .mobile-only {
+  display: block;
+}
+
+body.mobile-mode .ascii-art {
+  font-size: 10px;
+  line-height: 1.1;
+  text-align: left;
+  overflow-x: auto;
 }
 
 body.mobile-mode #terminal {

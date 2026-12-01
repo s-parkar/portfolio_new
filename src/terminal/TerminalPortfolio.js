@@ -281,20 +281,18 @@ export class TerminalPortfolio {
     }
 
     async bootSequence() {
-        await this.typeOutput('Initializing SPANDAN.SYS...', 'info', 10);
-        await this.delay(100);
-        await this.typeOutput('Loading systems, full-stack & AI-ML modules...', 'info', 10);
+        await this.typeOutput('Initializing SPANDAN.SYS...', 'info', 8);
+        await this.delay(60);
+        await this.typeOutput('Loading systems, full-stack & AI-ML modules...', 'info', 8);
         await this.delay(50);
-        await this.typeOutput('Mounting portfolio & repository index...', 'info', 10);
-        await this.delay(50);
-        await this.typeOutput('System ready.\n', 'info', 10);
-        await this.delay(100);
+        await this.typeOutput('System ready.\n', 'info', 8);
+        await this.delay(80);
 
         // ASCII Banner
         this.printBanner();
 
-        await this.delay(200);
-        this.addOutput('\nWelcome! Type "help" to see available commands.\n', 'highlight');
+        await this.delay(150);
+        this.addOutput('\nWelcome! Commands: about | skills | projects | experience | education | contact | game | help\n', 'highlight');
         this.focusInput();
     }
 
@@ -302,31 +300,31 @@ export class TerminalPortfolio {
         if (window.innerWidth < 768) {
             // Mobile Banner (Simplified)
             const mobileBanner = `
-  █▀▀ █▀▀█ █▀▀█ █▀▀▄ █▀▀▄ █▀▀█ █▀▀▄
-  ▀▀█ █░░█ █▄▄█ █░░█ █░░█ █▄▄█ █░░█
-  ▀▀▀ █▀▀▀ ▀░░▀ ▀░░▀ ▀▀▀░ ▀░░▀ ▀░░▀
-  
-  ┌──────────────────────────────────┐
-  │  Spandan Parkar | SWE & AI-ML    │
-  │  Portfolio Terminal v1.2         │
-  └──────────────────────────────────┘
+ █▀▀ █▀▀█ █▀▀█ █▀▀▄ █▀▀▄ █▀▀█ █▀▀▄
+ ▀▀█ █░░█ █▄▄█ █░░█ █░░█ █▄▄█ █░░█
+ ▀▀▀ █▀▀▀ ▀░░▀ ▀░░▀ ▀▀▀░ ▀░░▀ ▀░░▀
+
+ ┌────────────────────────────────┐
+ │ Spandan Parkar | SWE & AI-ML   │
+ │ Portfolio Terminal v1.2        │
+ └────────────────────────────────┘
 `;
             this.addOutput(mobileBanner, 'ascii-art');
         } else {
             // Desktop Banner
             const banner = `
- ███████╗██████╗  █████╗ ███╗   ██╗██████╗  █████╗ ███╗   ██╗
- ██╔════╝██╔══██╗██╔══██╗████╗  ██║██╔══██╗██╔══██╗████╗  ██║
- ███████╗██████╔╝███████║██╔██╗ ██║██║  ██║███████║██╔██╗ ██║
- ╚════██║██╔═══╝ ██╔══██║██║╚██╗██║██║  ██║██╔══██║██║╚██╗██║
- ███████║██║     ██║  ██║██║ ╚████║██████╔╝██║  ██║██║ ╚████║
- ╚══════╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
-                                                              
-       ┌───────────────────────────────────────────────┐
-       │  SPANDAN PARKAR — PORTFOLIO TERMINAL v1.2     │
-       │  SWE Intern | Full-Stack | AI-ML Systems      │
-       │  Type 'help' for available commands           │
-       └───────────────────────────────────────────────┘
+███████╗██████╗  █████╗ ███╗   ██╗██████╗  █████╗ ███╗   ██╗
+██╔════╝██╔══██╗██╔══██╗████╗  ██║██╔══██╗██╔══██╗████╗  ██║
+███████╗██████╔╝███████║██╔██╗ ██║██║  ██║███████║██╔██╗ ██║
+╚════██║██╔═══╝ ██╔══██║██║╚██╗██║██║  ██║██╔══██║██║╚██╗██║
+███████║██║     ██║  ██║██║ ╚████║██████╔╝██║  ██║██║ ╚████║
+╚══════╝╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝
+
+     ┌────────────────────────────────────────────────┐
+     │  SPANDAN PARKAR  —  PORTFOLIO TERMINAL v1.2    │
+     │  SWE Intern | Full-Stack | AI-ML Systems       │
+     │  Kalyan, India  •  github.com/s-parkar         │
+     └────────────────────────────────────────────────┘
 `;
             this.addOutput(banner, 'ascii-art');
         }
@@ -385,9 +383,10 @@ export class TerminalPortfolio {
 
  Builder with systems, full-stack &
  applied AI fundamentals:
- • 6-crate Rust RTSP stitching & YOLOv8
- • Ultrasonic FSK & WebRTC offline PWA
- • FastAPI, Next.js, Docker & WebSockets
+ • Voice AI + 13-API pipeline (Roam)
+ • TensorFlow defect audit (Warehouse)
+ • Offline FSK + WebRTC PWA (WayLine)
+ • 6-crate Rust RTSP stitching (ikigai)
  • Winner, Ideathon 2026 | SIH Core Team
 `;
             this.addOutput(about, '');
@@ -406,12 +405,12 @@ export class TerminalPortfolio {
   Builder with strong systems, full-stack, and applied AI
   fundamentals — shipping production code beyond notebooks:
 
-  • Systems & CV: 6-crate Rust RTSP panoramic stitching engine
-    (ikigai) and ultrasonic Web Audio FSK modem (WayLine).
-  • Full-Stack & Data: 14-API async FastAPI/LibSQL pipelines
-    (Roam), TensorFlow audit services, Next.js & Docker apps.
-  • Agent-First & Recognition: AGENTS.md/CLAUDE.md workflows,
-    Winner Ideathon 2026, Smart India Hackathon core member.
+  • AI & Data Systems: Voice itinerary agent (Roam, 13 keyless
+    APIs + Whisper/Llama 3.3) & TensorFlow audit APIs.
+  • Low-Level & Edge: 6-crate Rust RTSP stitching (ikigai) and
+    ultrasonic Web Audio FSK + WebRTC offline PWA (WayLine).
+  • Recognition: Winner, Ideathon 2026 & Smart India Hackathon
+    core team member.
 
   ─────────────────────────────────────────────────────────────
 `;
@@ -425,25 +424,25 @@ export class TerminalPortfolio {
  TECHNICAL SKILLS
  ────────────────
  LANGUAGES
- • Rust, Python, TypeScript, JS, SQL, PHP
+ • Python, SQL, TypeScript, JS, PHP, Rust
+
+ AI & ML
+ • Llama 3.3 (Groq), Gemini, Whisper
+ • Prompt Engineering, Tool Calling
+ • TensorFlow, Scikit-Learn, Pandas, NumPy
+ • YOLOv8, PyTorch, OpenCV
 
  BACKEND & DATA
  • FastAPI, Node.js, Express, REST APIs
- • WebSockets, PostgreSQL, MySQL
- • SQLite, LibSQL, Supabase
+ • Async Pipelines, WebSockets
+ • PostgreSQL, MySQL, SQLite, LibSQL
+ • Supabase
 
- FRONTEND
- • Next.js, React, Tailwind, Radix UI
- • Vite, Three.js, PWA / IndexedDB
-
- AI / CV & SYSTEMS
- • YOLOv8, PyTorch, TensorFlow, OpenCV
- • FFmpeg/RTSP, WebRTC, Web Audio (FSK)
- • Whisper, Llama 3.3 (Groq)
-
- TOOLS & WORKFLOW
+ TOOLS & FRONTEND
+ • React, Next.js, Vite, Tailwind, Radix
+ • WebRTC, Web Audio (FSK), Three.js
  • Git, GitHub, Docker, Linux, Postman
- • Claude Code, Cursor, AGENTS.md
+ • Claude Code, Cursor
 `;
             this.addOutput(skills, '');
         } else {
@@ -454,28 +453,26 @@ export class TerminalPortfolio {
 
   LANGUAGES
   ─────────
-  Rust | Python | TypeScript | JavaScript | SQL | PHP
+  Python | SQL | TypeScript | JavaScript | PHP | Rust
+
+  AI & ML
+  ───────
+  • LLM APIs (Llama 3.3 via Groq, Gemini), Prompt Engineering,
+    Tool Calling, Whisper
+  • TensorFlow, Scikit-Learn, Pandas, NumPy, YOLOv8, PyTorch,
+    OpenCV
 
   BACKEND & DATA
   ──────────────
-  • FastAPI, Node.js, Express, REST APIs, WebSockets (ws)
+  • FastAPI, Node.js, Express, REST APIs, Async Pipelines,
+    WebSockets (ws)
   • PostgreSQL, MySQL, SQLite, LibSQL, Supabase
 
-  FRONTEND
-  ────────
-  • Next.js, React (19), Tailwind CSS, Radix UI
-  • Vite, Three.js, Service Workers (PWA), IndexedDB
-
-  AI / CV & SYSTEMS
-  ─────────────────
-  • Ultralytics YOLOv8, PyTorch, TensorFlow, OpenCV, NumPy
-  • FFmpeg/RTSP, Homography, Kalman Virtual PTZ, Whisper, Groq
-  • Web Audio API (18-20kHz FSK Modem), WebRTC DataChannels
-
-  TOOLS & WORKFLOW
+  TOOLS & FRONTEND
   ────────────────
-  • Git, GitHub, Docker (Multi-Container), Linux, Postman
-  • Claude Code, Cursor, AGENTS.md, CLAUDE.md, Test Fixtures
+  • React, Next.js, Tailwind CSS, Radix UI, Vite, Three.js,
+    WebRTC, Web Audio API (FSK)
+  • Git, GitHub, Docker, Linux, Postman, Claude Code, Cursor
 `;
             this.addOutput(skills, '');
         }
@@ -486,25 +483,29 @@ export class TerminalPortfolio {
             const projects = `
  PROJECTS
  ────────
- [1] IKIGAI (s-parkar/ikigai)
-  > 6-crate Rust RTSP stitching (<30ms)
-    + YOLOv8 Kalman virtual PTZ (1080p)
+ [1] ROAM (roam-v2-beta.vercel.app)
+  > Voice itinerary planner (Whisper +
+    Llama 3.3 tool calling via Groq)
+  > FastAPI syncing 13 keyless APIs into
+    normalized LibSQL (async pipeline)
 
- [2] WAYLINE (WayLine-MajorProject)
-  > Offline disaster PWA: WebRTC mesh +
-    18-20kHz FSK audio modem (React/TS)
+ [2] WAREHOUSE VISION
+  > FastAPI inference service for
+    TensorFlow defect-detection model
+  > Single/batch APIs, SQLite audit log
+    & React defect analytics dashboard
 
- [3] ROAM
-  > FastAPI syncing 14 open-data APIs
-    to LibSQL + Whisper/Llama 3.3 voice
-
- [4] WAREHOUSE VISION
-  > FastAPI + TensorFlow inference API
-    + SQLite audit log + React dashboard
-
- [5] DENTRACK
+ [3] DENTRACK (dentrack-ten.vercel.app)
   > Clinic ops (Next.js, TS, Express,
     Radix UI) with validated REST APIs
+
+ [4] WAYLINE (WayLine-MajorProject)
+  > Offline P2P PWA: WebRTC DataChannels
+    + FSK acoustic modem (Web Audio API)
+
+ [5] IKIGAI (s-parkar/ikigai)
+  > 6-crate Rust RTSP stitching (<30ms)
+    + YOLOv8 Kalman virtual PTZ (1080p)
 
  [6] ATTEND-AI
   > WebSockets, SQLite audit trails &
@@ -520,48 +521,46 @@ export class TerminalPortfolio {
 │                       PROJECTS                               │
 └──────────────────────────────────────────────────────────────┘
 
-  [01] IKIGAI — Autonomous Sports Broadcasting (s-parkar/ikigai)
+  [01] ROAM — Voice AI & Open-Data Travel Engine
   ──────────────────────────────────────────────────────────────
-  > 6-crate Rust + Python engine stitching dual RTSP phone feeds
-    into a 1080p panoramic stream with sub-30ms latency
-  > Homography, multi-band blending, YOLOv8 + Kalman virtual PTZ
-  > Tech: Rust, Python 3.11, YOLOv8, PyTorch, OpenCV, FFmpeg
+  > Voice itinerary planner: Whisper STT + Llama 3.3 (via Groq)
+    tool calling over a normalized LibSQL store
+  > FastAPI async ingestion syncing 13 keyless open-data APIs
+    (OSM Overpass, Wikidata, Wikipedia, Wikimedia Commons)
+  > Tech: Python, FastAPI, Whisper, Llama 3.3, LibSQL, Next.js
+  > Live: https://roam-v2-beta.vercel.app
 
-  [02] WAYLINE — Emergency Acoustic & Mesh PWA (WayLine-Major)
+  [02] WAREHOUSE VISION — Defect Detection & Audit Platform
   ──────────────────────────────────────────────────────────────
-  > Offline-first disaster PWA with zero internet or cellular
-  > 18-20kHz FSK acoustic modem (Web Audio API), WebRTC mesh,
-    QR handshake, IndexedDB & Node.js ws signaling relay
-  > Tech: React 19, TypeScript 5.7, Vite, Tailwind, WebRTC
+  > FastAPI inference service for a TensorFlow defect-detection
+    model with single and batch prediction endpoints
+  > Logged every request to SQLite for auditing + React defect
+    analytics dashboard
+  > Tech: Python, TensorFlow, FastAPI, SQLite, React
 
-  [03] ROAM — Voice AI & Open-Data Pipeline
-  ──────────────────────────────────────────────────────────────
-  > Async FastAPI pipeline syncing 14 open-data APIs (Overpass,
-    Wikidata, Wikipedia, Commons) into normalized LibSQL store
-  > Voice itinerary planner via Whisper STT & Llama 3.3 tools
-  > Tech: FastAPI, LibSQL, Next.js, TypeScript, Groq
-
-  [04] WAREHOUSE VISION — Defect Analytics Platform
-  ──────────────────────────────────────────────────────────────
-  > FastAPI single & batch inference endpoints with SQLite audit
-    logging per request + React analytics dashboard
-  > Tech: FastAPI, TensorFlow, SQLite, React
-
-  [05] DENTRACK — Clinic Management System
+  [03] DENTRACK — Clinic Management System
   ──────────────────────────────────────────────────────────────
   > Patient records, treatment workflows & scheduling with modular
     Express REST endpoints, validated forms & client caching
   > Tech: Next.js, TypeScript, Express, Radix UI
+  > Live: https://dentrack-ten.vercel.app
 
-  [06] ATTEND-AI — Real-Time Attendance & Audit Services
+  [04] WAYLINE — Offline Emergency Acoustic & Mesh PWA
   ──────────────────────────────────────────────────────────────
-  > WebSockets, SQLite audit trails & Dockerized multi-container
-    services
+  > Offline-first PWA for P2P messaging via WebRTC DataChannels
+    & ultrasonic FSK acoustic modem (Web Audio API, speaker/mic)
+  > Tech: React, TypeScript, WebRTC, Web Audio API, Node.js (ws)
 
-  [07] SPANDAN.SYS — Retro 3D CRT Portfolio (portfolio_new)
+  [05] IKIGAI — Autonomous Sports Broadcasting (s-parkar/ikigai)
   ──────────────────────────────────────────────────────────────
-  > Three.js + CSS3D monitor + Snake, Defender & Tetris
-  > Live: https://portfolio-new-eight-smoky.vercel.app
+  > 6-crate Rust + Python engine stitching dual RTSP feeds into
+    a 1080p panorama (<30ms) with homography & YOLOv8 Kalman PTZ
+  > Tech: Rust (6 crates), Python 3.11, YOLOv8, PyTorch, OpenCV
+
+  [06] ATTEND-AI & [07] SPANDAN.SYS (portfolio_new)
+  ──────────────────────────────────────────────────────────────
+  > Attend-Ai: WebSockets, SQLite audit trails, Docker services
+  > SPANDAN.SYS: Three.js CRT terminal (this live portfolio)
 `;
             this.addOutput(projects, '');
         }
@@ -577,8 +576,9 @@ export class TerminalPortfolio {
  Dec 2025 - Jan 2026
  • Benchmarked model-serving pipelines
    & audited API schemas under load
- • Built regression test fixtures &
-   documented service data contracts
+ • Preprocessed datasets (TensorFlow &
+   Scikit-Learn) + regression fixtures
+   and documented data contracts
 
  WEB DEVELOPMENT INTERN
  V2V EdTech | Jun 2023 - Aug 2023
@@ -598,8 +598,9 @@ export class TerminalPortfolio {
   ├────────────────────────────────────────────────────────────┤
   │ • Benchmarked model-serving pipelines and audited API      │
   │   response schemas under simulated load                    │
-  │ • Wrote test fixtures to catch regressions and documented  │
-  │   data contracts between services                          │
+  │ • Preprocessed structured datasets with TensorFlow and     │
+  │   Scikit-Learn for evaluation workflows; wrote test        │
+  │   fixtures and documented data contracts                   │
   └────────────────────────────────────────────────────────────┘
 
   ┌────────────────────────────────────────────────────────────┐

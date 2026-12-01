@@ -71,7 +71,7 @@ class Monitor3D {
             0.1,
             1000
         );
-        this.camera.position.set(0, 0.12, 4.3);
+        this.updateCameraFraming();
 
         // WebGL Renderer
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -248,6 +248,14 @@ class Monitor3D {
         this.monitor.add(this.cssObject);
     }
 
+    updateCameraFraming() {
+        if (!this.camera) return;
+        const aspect = window.innerWidth / window.innerHeight;
+        // Keep the monitor large on widescreen while preventing horizontal clipping on narrower viewports
+        const minZForWidth = 0.85 + 3.6 / (2 * Math.tan(Math.PI / 8) * Math.max(aspect, 0.6));
+        this.camera.position.set(0, 0.12, Math.max(4.3, minZForWidth));
+    }
+
     setupEventListeners() {
         // Click listener for power button
         window.addEventListener('click', (e) => this.handleClick(e));
@@ -256,6 +264,7 @@ class Monitor3D {
         window.addEventListener('resize', () => {
             this.camera.aspect = window.innerWidth / window.innerHeight;
             this.camera.updateProjectionMatrix();
+            this.updateCameraFraming();
             this.renderer.setSize(window.innerWidth, window.innerHeight);
             this.cssRenderer.setSize(window.innerWidth, window.innerHeight);
         });
