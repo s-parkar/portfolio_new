@@ -328,15 +328,14 @@ export class TerminalPortfolio {
             const about = `
  ABOUT ME
  ────────
- Name:     Spandan
- Role:     Full Stack Developer
- Location: India
- 
- Hi! I'm a passionate developer who loves building things that
- live on the internet. I specialize in creating web applications
- with clean code and intuitive user experiences.
- 
- "Code is poetry written in logic."
+ Name:     Spandan Parkar (@s-parkar)
+ Target:   SWE Intern / Full-Stack / AI-ML
+ Location: Kalyan, Maharashtra, India
+
+ Builder focused on low-level systems
+ (Rust, CV), distributed web apps
+ (WebRTC, WebSockets, Docker), and
+ agent-first engineering workflows.
 `;
             this.addOutput(about, '');
         } else {
@@ -345,21 +344,21 @@ export class TerminalPortfolio {
 │                        ABOUT ME                              │
 └──────────────────────────────────────────────────────────────┘
 
-  Name:     Spandan
-  Role:     Full Stack Developer
-  Location: India
-  
+  Name:     Spandan Parkar (@s-parkar)
+  Target:   SWE Intern / Full-Stack / AI-ML Systems Engineer
+  Location: Kalyan, Maharashtra, India
+
   ─────────────────────────────────────────────────────────────
-  
-  Hi! I'm a passionate developer who loves building things that
-  live on the internet. I specialize in creating web applications
-  with clean code and intuitive user experiences.
-  
-  When I'm not coding, you can find me exploring new technologies,
-  contributing to open source, or leveling up my skills.
-  
-  "Code is poetry written in logic."
-  
+
+  Builder with strong systems, full-stack, and applied AI
+  fundamentals — shipping real systems beyond notebooks:
+
+  • Low-level systems & CV: 6-crate Rust RTSP stitching engine
+    and ultrasonic acoustic transmission via Web Audio API.
+  • Production web & distributed apps: 14-API data pipelines,
+    WebRTC mesh, WebSockets, SQLite trails, Docker services.
+  • Agent-first workflows: AGENTS.md specs & strict test suites.
+
   ─────────────────────────────────────────────────────────────
 `;
             this.addOutput(about, '');
@@ -372,19 +371,17 @@ export class TerminalPortfolio {
  TECHNICAL SKILLS
  ────────────────
  LANGUAGES
- • JavaScript   [████████░░] 85%
- • Python       [███████░░░] 75%
- • TypeScript   [███████░░░] 70%
- • Java         [██████░░░░] 60%
- 
- FRONTEND
- • React        [████████░░] 85%
- • Vue.js       [███████░░░] 70%
- • HTML/CSS     [█████████░] 90%
- 
- BACKEND
- • Node.js      [████████░░] 80%
- • PostalSQL    [███████░░░] 70%
+ • Rust, Python 3.11, TypeScript, JS
+
+ SYSTEMS & AI / CV
+ • YOLOv8, PyTorch, OpenCV, FFmpeg
+ • RTSP, Kalman Filter, Homography
+ • Web Audio API (FSK), WebRTC
+
+ WEB & INFRA
+ • React 19, Vite, Tailwind, Three.js
+ • Node.js, WebSockets (ws), PWA
+ • Docker, SQLite, IndexedDB, Git
 `;
             this.addOutput(skills, '');
         } else {
@@ -395,30 +392,23 @@ export class TerminalPortfolio {
 
   LANGUAGES
   ─────────
-  JavaScript   [████████████████████░░░░]  85%
-  Python       [██████████████████░░░░░░]  75%
-  TypeScript   [████████████████░░░░░░░░]  70%
-  Java         [██████████████░░░░░░░░░░]  60%
-  
-  FRONTEND
-  ────────
-  React        [████████████████████░░░░]  85%
-  Vue.js       [████████████████░░░░░░░░]  70%
-  HTML/CSS     [██████████████████████░░]  90%
-  Three.js     [██████████████░░░░░░░░░░]  60%
-  
-  BACKEND
-  ───────
-  Node.js      [████████████████████░░░░]  80%
-  Express      [████████████████████░░░░]  80%
-  Django       [██████████████░░░░░░░░░░]  60%
-  PostgreSQL   [████████████████░░░░░░░░]  70%
-  
-  TOOLS
-  ─────
-  Git          [██████████████████████░░]  90%
-  Docker       [██████████████░░░░░░░░░░]  60%
-  AWS          [████████████░░░░░░░░░░░░]  55%
+  Rust | Python 3.11 | TypeScript | JavaScript
+
+  SYSTEMS, CV & PROTOCOLS
+  ───────────────────────
+  • Ultralytics YOLOv8, PyTorch, OpenCV, NumPy, FFmpeg/RTSP
+  • Homography, Multi-Band Blending, Kalman Virtual PTZ
+  • Web Audio API (18-20kHz FSK Modem), WebRTC DataChannels
+
+  FRONTEND & BACKEND
+  ──────────────────
+  • React 19, Vite, Tailwind CSS, Three.js, CustomTkinter
+  • Node.js, WebSockets (ws), Service Workers, IndexedDB
+
+  INFRASTRUCTURE & WORKFLOW
+  ─────────────────────────
+  • Docker (Multi-Container), SQLite, Git
+  • Agent Specs (AGENTS.md, CLAUDE.md) & Test Fixtures
 `;
             this.addOutput(skills, '');
         }
@@ -429,19 +419,26 @@ export class TerminalPortfolio {
             const projects = `
  PROJECTS
  ────────
- [1] RETRO TERMINAL PORTFOLIO
-  > CLI-based portfolio website
-  > Tech: JS, CSS, HTML
-  
- [2] PROJECT ALPHA
-  > Full-stack web app
-  > Tech: React, Node, SQL
-  
- [3] PROJECT BETA
-  > Mobile-first app
-  > Tech: Vue, Firebase
-  
- Use 'contact' to discuss!
+ [1] IKIGAI (s-parkar/ikigai)
+  > Autonomous Sports Broadcasting
+  > 6-crate Rust RTSP stitching (<30ms)
+    + YOLOv8 Kalman virtual PTZ
+
+ [2] WAYLINE (WayLine-MajorProject)
+  > Offline Disaster Mesh PWA
+  > Ultrasonic FSK (18-20kHz) + WebRTC
+    + React 19, TS, Node ws relay
+
+ [3] ROAM
+  > 14 open-data APIs pipeline
+    (zero commercial keys)
+
+ [4] ATTEND-AI
+  > WebSockets, SQLite audit trails,
+    Docker multi-container services
+
+ [5] SPANDAN.SYS (portfolio_new)
+  > Three.js CRT terminal + games
 `;
             this.addOutput(projects, '');
         } else {
@@ -450,32 +447,36 @@ export class TerminalPortfolio {
 │                       PROJECTS                               │
 └──────────────────────────────────────────────────────────────┘
 
-  [01] RETRO TERMINAL PORTFOLIO
-  ─────────────────────────────
-  > A CLI-based portfolio website with CRT effects
-  > Tech: JavaScript, CSS, HTML
-  > Status: You're looking at it!
-  
-  [02] PROJECT ALPHA
-  ──────────────────
-  > Full-stack web application
-  > Tech: React, Node.js, PostgreSQL
-  > Features: Real-time updates, Authentication
-  
-  [03] PROJECT BETA
-  ─────────────────
-  > Mobile-first responsive application
-  > Tech: Vue.js, Firebase
-  > Features: PWA support, Offline mode
-  
-  [04] PROJECT GAMMA
-  ──────────────────
-  > Data visualization dashboard
-  > Tech: Python, D3.js, Flask
-  > Features: Interactive charts, Export data
+  [01] IKIGAI — Autonomous Sports Broadcasting (s-parkar/ikigai)
+  ──────────────────────────────────────────────────────────────
+  > Dual smartphone RTSP feeds stitched into 1080p panorama
+    in a 6-crate Rust workspace with sub-30ms latency
+  > YOLOv8 ball tracking + Kalman-filtered virtual PTZ
+  > Stack: Rust (6 crates), Python 3.11, PyTorch, OpenCV, FFmpeg
 
-  ─────────────────────────────────────────────────────────────
-  Use 'contact' to discuss any project in detail!
+  [02] WAYLINE — Emergency Acoustic & Mesh PWA (WayLine-Major)
+  ──────────────────────────────────────────────────────────────
+  > Offline-first disaster comms with zero internet/cellular
+  > Ultrasonic FSK acoustic modem (18-20kHz Web Audio API),
+    WebRTC DataChannels, QR handshake, IndexedDB & ws relay
+  > Stack: React 19, TypeScript 5.7, Vite, Tailwind, Node.js
+
+  [03] ROAM — Open-Data Ingestion Pipeline
+  ──────────────────────────────────────────────────────────────
+  > Cross-references 14 open-data APIs with zero commercial keys
+
+  [04] ATTEND-AI — Distributed Attendance & Audit Platform
+  ──────────────────────────────────────────────────────────────
+  > Real-time WebSockets, SQLite audit trails, Dockerized
+    multi-container services
+
+  [05] SPANDAN.SYS — Retro 3D CRT Portfolio (portfolio_new)
+  ──────────────────────────────────────────────────────────────
+  > Three.js + CSS3D monitor + Snake, Defender & Tetris
+  > Live: https://portfolio-new-eight-smoky.vercel.app
+
+  ──────────────────────────────────────────────────────────────
+  Use 'contact' to connect or visit github.com/s-parkar
 `;
             this.addOutput(projects, '');
         }
@@ -484,42 +485,52 @@ export class TerminalPortfolio {
     cmdExperience() {
         if (this.isMobile) {
             const experience = `
- WORK EXPERIENCE
- ───────────────
- FULL STACK DEVELOPER
- Company Name | 2023 - Present
- • Built web apps
- • Responsive UI/UX
- 
- JUNIOR DEVELOPER
- Previous Company | 2021 - 2023
- • RESTful APIs
- • Frontend components
+ ENGINEERING EXPERIENCE
+ ──────────────────────
+ TARGET: SWE Intern / Full-Stack / AI-ML
+
+ SYSTEMS & CV (ikigai)
+ • 6-crate Rust RTSP stitching engine
+ • Sub-30ms homography & blending
+ • YOLOv8 + Kalman virtual PTZ
+
+ DISTRIBUTED WEB (WayLine/Roam/Attend)
+ • Web Audio FSK modem & WebRTC mesh
+ • 14-API ingestion pipeline (Roam)
+ • WebSockets + SQLite + Docker
+
+ AGENT-FIRST WORKFLOWS
+ • AGENTS.md / CLAUDE.md specs & tests
 `;
             this.addOutput(experience, '');
         } else {
             const experience = `
 ┌──────────────────────────────────────────────────────────────┐
-│                    WORK EXPERIENCE                           │
+│                  ENGINEERING EXPERIENCE                      │
 └──────────────────────────────────────────────────────────────┘
 
+  Targeting: Software Engineering Intern / Full-Stack / AI-ML
+
   ┌────────────────────────────────────────────────────────────┐
-  │ FULL STACK DEVELOPER                                       │
-  │ Company Name | 2023 - Present                              │
+  │ SYSTEMS & COMPUTER VISION  (ikigai)                        │
   ├────────────────────────────────────────────────────────────┤
-  │ • Developed and maintained web applications                │
-  │ • Collaborated with cross-functional teams                 │
-  │ • Implemented responsive UI/UX designs                     │
-  │ • Optimized application performance                        │
+  │ • Architected 6-crate Rust + Python broadcasting engine    │
+  │ • Synced & stitched dual RTSP streams at 1080p (<30ms)     │
+  │ • Implemented homography, multi-band blending & YOLOv8 PTZ │
   └────────────────────────────────────────────────────────────┘
-  
+
   ┌────────────────────────────────────────────────────────────┐
-  │ JUNIOR DEVELOPER                                           │
-  │ Previous Company | 2021 - 2023                             │
+  │ OFFLINE-FIRST & DISTRIBUTED WEB  (WayLine, Roam, Attend-Ai)│
   ├────────────────────────────────────────────────────────────┤
-  │ • Built RESTful APIs using Node.js                         │
-  │ • Created interactive front-end components                 │
-  │ • Participated in agile development processes              │
+  │ • Built 18-20kHz FSK acoustic modem + WebRTC mesh PWA      │
+  │ • Cross-referenced 14 open-data APIs without paid keys     │
+  │ • Shipped WebSockets, SQLite audit logs & Docker services  │
+  └────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────┐
+  │ AGENT-FIRST ENGINEERING                                    │
+  ├────────────────────────────────────────────────────────────┤
+  │ • Structured AGENTS.md / CLAUDE.md specs & test fixtures   │
   └────────────────────────────────────────────────────────────┘
 `;
             this.addOutput(experience, '');
@@ -531,13 +542,13 @@ export class TerminalPortfolio {
             const education = `
  EDUCATION
  ─────────
- BACHELOR'S DEGREE
- CS / IT | University Name
- 
- CERTIFICATIONS
- • AWS Cloud Practitioner
- • MongoDB Developer
- • React Developer
+ B.TECH IN INFORMATION TECHNOLOGY
+ Shah & Anchor Kutchhi Engineering
+ College | 2024 - 2027
+
+ DIPLOMA IN COMPUTER ENGINEERING
+ Government Polytechnic Thane
+ 2021 - 2024 | Score: 90.00%
 `;
             this.addOutput(education, '');
         } else {
@@ -546,25 +557,15 @@ export class TerminalPortfolio {
 │                      EDUCATION                               │
 └──────────────────────────────────────────────────────────────┘
 
-  🎓 BACHELOR'S DEGREE
-  ─────────────────────
-  Computer Science / Information Technology
-  University Name | Graduation Year
-  
-  Relevant Coursework:
-  • Data Structures & Algorithms
-  • Database Management Systems
-  • Web Development
-  • Software Engineering
-  • Machine Learning Fundamentals
-  
+  B.TECH IN INFORMATION TECHNOLOGY
   ─────────────────────────────────────────────────────────────
-  
-  📜 CERTIFICATIONS
-  ─────────────────
-  • AWS Cloud Practitioner
-  • MongoDB Developer
-  • React Developer Certification
+  Shah & Anchor Kutchhi Engineering College
+  2024 – 2027
+
+  DIPLOMA IN COMPUTER ENGINEERING
+  ─────────────────────────────────────────────────────────────
+  Government Polytechnic Thane
+  2021 – 2024 | Percentage: 90.00%
 `;
             this.addOutput(education, '');
         }
@@ -575,10 +576,12 @@ export class TerminalPortfolio {
             const contact = `
  CONTACT INFO
  ────────────
- EMAIL:    spandan@example.com
- LINKEDIN: linkedin.com/in/spandan
- GITHUB:   github.com/spandan
- WEB:      spandan.dev
+ EMAIL:    parkarspandan@gmail.com
+ PHONE:    +91 85915 63103
+ LOCATION: Kalyan, Maharashtra, India
+ GITHUB:   github.com/s-parkar
+ WEB:      portfolio-new-eight-smoky
+           .vercel.app
 `;
             this.addOutput(contact, '');
         } else {
@@ -587,26 +590,20 @@ export class TerminalPortfolio {
 │                    CONTACT INFO                              │
 └──────────────────────────────────────────────────────────────┘
 
-  📧 EMAIL
-     spandan@example.com
-  
-  💼 LINKEDIN
-     linkedin.com/in/spandan
-  
-  🐙 GITHUB
-     github.com/spandan
-  
-  🌐 PORTFOLIO
-     spandan.dev
-  
-  ─────────────────────────────────────────────────────────────
-  
-  💬 Let's connect! I'm always open to discussing:
-     • New opportunities
-     • Interesting projects
-     • Tech collaborations
-     
-  Response time: Usually within 24 hours ⚡
+  EMAIL
+     parkarspandan@gmail.com
+
+  PHONE
+     +91 85915 63103
+
+  LOCATION
+     Kalyan, Maharashtra, India
+
+  GITHUB
+     https://github.com/s-parkar
+
+  LIVE PORTFOLIO
+     https://portfolio-new-eight-smoky.vercel.app
 `;
             this.addOutput(contact, '');
         }
@@ -647,7 +644,7 @@ export class TerminalPortfolio {
 ║   I'd love to work with you!                                 ║
 ║   Let's build something amazing together.                    ║
 ║                                                              ║
-║   Email me: spandan@example.com                              ║
+║   Email me: parkarspandan@gmail.com                          ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 `, 'highlight');
