@@ -1,6 +1,7 @@
 import { SnakeGame } from './SnakeGame.js';
 import { SpaceInvaders } from './SpaceInvaders.js';
 import { TetrisGame } from './TetrisGame.js';
+import { TicTacToeGame } from './TicTacToeGame.js';
 
 export class TerminalPortfolio {
     constructor() {
@@ -219,7 +220,7 @@ export class TerminalPortfolio {
                 this.addOutput("guest@spandan — viewing Spandan Parkar's portfolio.", 'highlight');
                 break;
             case 'ls':
-                this.addOutput('about.txt  skills.dat  projects/  experience.log  education.rec  contact.info  snake.exe  defender.exe  tetris.exe', '');
+                this.addOutput('about.txt  skills.dat  projects/  experience.log  education.rec  contact.info  snake.exe  defender.exe  tetris.exe  tictactoe.exe', '');
                 break;
             case 'cat':
                 if (args[0]) {
@@ -242,26 +243,36 @@ export class TerminalPortfolio {
     }
 
     cmdGame(gameName) {
+        const games = {
+            snake: { cls: SnakeGame, msg: 'Starting Snake... (Arrows/WASD move, ESC exit)' },
+            defender: { cls: SpaceInvaders, msg: 'Starting Packet Defender... (Arrows/WASD move, SPACE shoot, ESC exit)' },
+            tetris: { cls: TetrisGame, msg: 'Starting Tetris... (Arrows/WASD move/rotate, SPACE drop, ESC exit)' },
+            tictactoe: { cls: TicTacToeGame, msg: 'Starting Tic-Tac-Toe... (Click or Arrows+Enter / 1-9, ESC exit)' },
+            'tic-tac-toe': { cls: TicTacToeGame, msg: 'Starting Tic-Tac-Toe... (Click or Arrows+Enter / 1-9, ESC exit)' },
+            ttt: { cls: TicTacToeGame, msg: 'Starting Tic-Tac-Toe... (Click or Arrows+Enter / 1-9, ESC exit)' }
+        };
+
         if (!gameName) {
-            this.addOutput('Available Games:', 'highlight');
-            this.addOutput('  game snake     (Classic Snake)', 'info');
-            this.addOutput('  game defender  (Space Invaders)', 'info');
-            this.addOutput('  game tetris    (Block Stacking)', 'info');
-            this.addOutput('Usage: game [name]', 'highlight');
+            this.addHtmlOutput(`
+                <div class="term-section">
+                    <div class="term-section-title">Terminal Arcade</div>
+                    <div class="term-cmd-grid">
+                        <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game snake">game snake</span><span>Classic CRT Snake</span></div>
+                        <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game defender">game defender</span><span>Packet Defender Arcade</span></div>
+                        <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game tetris">game tetris</span><span>Block Stacking + Next</span></div>
+                        <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game tictactoe">game tictactoe</span><span>Tic-Tac-Toe (vs CPU / 2P)</span></div>
+                    </div>
+                </div>
+            `);
             return;
         }
 
-        if (gameName === 'snake') {
-            this.addOutput('Starting Snake Game... (Arrows to move, ESC to exit)', 'highlight');
-            this.launchGame(SnakeGame);
-        } else if (gameName === 'defender') {
-            this.addOutput('Starting Packet Defender... (Arrows move, SPACE shoot, ESC exit)', 'highlight');
-            this.launchGame(SpaceInvaders);
-        } else if (gameName === 'tetris') {
-            this.addOutput('Starting Tetris... (Arrows move/rotate, SPACE drop, ESC exit)', 'highlight');
-            this.launchGame(TetrisGame);
+        const entry = games[gameName];
+        if (entry) {
+            this.addOutput(entry.msg, 'highlight');
+            this.launchGame(entry.cls);
         } else {
-            this.addOutput(`Game '${gameName}' not found. Try 'game snake', 'defender', or 'tetris'.`, 'error');
+            this.addOutput(`Game '${gameName}' not found. Try 'snake', 'defender', 'tetris', or 'tictactoe'.`, 'error');
         }
     }
 
@@ -351,7 +362,7 @@ export class TerminalPortfolio {
                     <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="experience">experience</span><span>Internships &amp; impact</span></div>
                     <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="education">education</span><span>Degrees &amp; achievements</span></div>
                     <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="contact">contact</span><span>Email, phone &amp; GitHub</span></div>
-                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game">game</span><span>Snake / Defender / Tetris</span></div>
+                    <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="game">game</span><span>Snake / Defender / Tetris / TTT</span></div>
                     <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="theme cyan">theme</span><span>amber / green / white / cyan</span></div>
                     <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="clear">clear</span><span>Clear terminal screen</span></div>
                     <div class="term-cmd-row"><span class="term-cmd-name" data-cmd="help">help</span><span>Show this command menu</span></div>
